@@ -1,0 +1,150 @@
+@import "tailwindcss";
+
+:root {
+  /* Ocean */
+  --ocean-950: #06161b;
+  --ocean-900: #0a242b;
+  --ocean-800: #10353d;
+
+  /* Marine (marine-600 darkened from the original #177e83 palette value to
+     meet 4.5:1 text contrast against paper-50; still reads as the same
+     family when used for borders/backgrounds where contrast is not text-critical) */
+  --marine-600: #106268;
+  --marine-400: #45b5b0;
+
+  /* Foam / paper */
+  --foam-100: #eaf4ef;
+  --paper-50: #f6f3eb;
+  --paper-100: #ece7da;
+
+  /* Lignin */
+  --lignin-700: #76512d;
+  --lignin-500: #a9783f;
+  --lignin-300: #d0a46e;
+
+  /* Iron */
+  --iron-800: #272c2f;
+  --iron-600: #4d565a;
+
+  /* Signal (darkened from the original #e66a50 palette value to meet 4.5:1
+     text contrast against paper-50 when used for limitation text/labels) */
+  --signal-coral: #a83d22;
+
+  /* Ink */
+  --ink: #172124;
+  --muted-ink: #5c696b;
+
+  --font-serif: var(--font-newsreader), "Source Serif 4", Georgia, serif;
+  --font-sans: var(--font-inter), "Instrument Sans", system-ui, sans-serif;
+  --font-mono: var(--font-plex-mono), "IBM Plex Mono", ui-monospace, monospace;
+}
+
+@theme inline {
+  --color-ocean-950: var(--ocean-950);
+  --color-ocean-900: var(--ocean-900);
+  --color-ocean-800: var(--ocean-800);
+  --color-marine-600: var(--marine-600);
+  --color-marine-400: var(--marine-400);
+  --color-foam-100: var(--foam-100);
+  --color-paper-50: var(--paper-50);
+  --color-paper-100: var(--paper-100);
+  --color-lignin-700: var(--lignin-700);
+  --color-lignin-500: var(--lignin-500);
+  --color-lignin-300: var(--lignin-300);
+  --color-iron-800: var(--iron-800);
+  --color-iron-600: var(--iron-600);
+  --color-signal-coral: var(--signal-coral);
+  --color-ink: var(--ink);
+  --color-muted-ink: var(--muted-ink);
+
+  --font-serif: var(--font-serif);
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-mono);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+body {
+  background: var(--paper-50);
+  color: var(--ink);
+  font-family: var(--font-sans);
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-serif);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+
+.font-data {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Visible keyboard focus everywhere */
+:focus-visible {
+  outline: 3px solid var(--marine-600);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -3rem;
+  z-index: 100;
+  background: var(--foam-100);
+  color: var(--ocean-950);
+  padding: 0.6rem 1rem;
+  border-radius: 4px;
+  font-family: var(--font-sans);
+  font-weight: 600;
+  transition: top 0.15s ease;
+}
+
+.skip-link:focus {
+  top: 1rem;
+}
+
+/* Species italics helper (semantic, used by <Species>) */
+.taxon {
+  font-style: italic;
+}
+
+@media print {
+  nav[data-site-nav],
+  footer[data-site-footer],
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #ffffff;
+    color: #000000;
+  }
+  a {
+    color: #000000;
+    text-decoration: underline;
+  }
+  main {
+    max-width: 100% !important;
+  }
+}
