@@ -18,11 +18,7 @@ export default function Sources() {
           ["papers", "Search literature"],
         ]}
         tag="Sources"
-        title={
-          <>
-            The research <em>library.</em>
-          </>
-        }
+        title="Sources and literature"
       >
         Explore the project record, guidance on oil spill response and the
         published studies behind the design.
@@ -53,6 +49,19 @@ export default function Sources() {
               {s.by} · {s.title} <Arrow direction="diagonal" />
             </a>
           ))}
+        </div>
+      </section>
+      <section className="wrap story">
+        <h2>Satellite imagery</h2>
+        <div className="indexLinks">
+          <p>
+            The homepage shows the Mississippi River Delta on 24 May 2010. The
+            image comes from the ASTER instrument aboard Terra. Credit to
+            NASA/GSFC/METI/ERSDAC/JAROS and the U.S./Japan ASTER Science Team.
+          </p>
+          <a href="https://images.nasa.gov/details/PIA13165">
+            NASA image PIA13165 <Arrow direction="diagonal" />
+          </a>
         </div>
       </section>
       <section className="wrap story" id="papers">

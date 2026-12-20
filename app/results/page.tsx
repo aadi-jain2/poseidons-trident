@@ -22,7 +22,7 @@ function Specimen({ water }: { water: boolean }) {
         {water ? (
           <>
             <path
-              fill="#c0e8dd"
+              fill="#cbdcff"
               stroke="none"
               d="M97 81Q130 68 160 81T223 81v59q0 10-10 10H107q-10 0-10-10Z"
             />
@@ -31,8 +31,8 @@ function Specimen({ water }: { water: boolean }) {
               <path key={y} d={"M95 " + y + "h" + (i % 2 ? 10 : 19)} />
             ))}
             <path
-              stroke="#8a440e"
-              fill="#edb75e"
+              stroke="#131a29"
+              fill="#151b21"
               d="M128 75q25-12 46 2t41 5q-30 8-54-2T128 75Z"
             />
             <path d="M167 112h102l17-17" />
@@ -40,18 +40,18 @@ function Specimen({ water }: { water: boolean }) {
           </>
         ) : (
           <>
-            <path fill="#c0e8dd" d="M53 115q15 36 107 36t107-36" />
+            <path fill="#cbdcff" d="M53 115q15 36 107 36t107-36" />
             <ellipse cx="160" cy="115" rx="107" ry="19" />
             <path
-              fill="#193d38"
+              fill="#123de1"
               d="M88 115l15-9 7-11 16-5 8-11 12 1 9-9 11 8 11 1 13 12 12 2 12 12 17 9q-69 19-143 0Z"
             />
             <path
-              stroke="#8ed1bf"
+              stroke="#fafbff"
               strokeDasharray="2 5"
               d="M107 111l30-19 25-6 46 26m-80 5 32-18 23 15m-30 5 7-7 8 6"
             />
-            <path stroke="#edb75e" d="m114 108 11-5 11-12 14-2" />
+            <path stroke="#151b21" d="m114 108 11-5 11-12 14-2" />
             <path d="M179 69l30-30h68" />
             <circle cx="179" cy="69" r="3" fill="currentColor" />
           </>
@@ -73,13 +73,7 @@ export default function Evidence() {
           ["fate", "Oil fate"],
         ]}
         tag="Evidence"
-        title={
-          <>
-            Two measurements.
-            <br />
-            <em>Two different questions.</em>
-          </>
-        }
+        title="Oil removal and carrier recovery"
       >
         {reviewNote}
       </Intro>
@@ -106,9 +100,7 @@ export default function Evidence() {
         <div className="wrap split">
           <div>
             <div className="eyebrow">Oil fate</div>
-            <h2>
-              What remains <em>unaccounted for?</em>
-            </h2>
+            <h2>Where the oil ends up</h2>
             <p>
               {caveat} To follow the oil through the system, we need
               measurements from the same experiment in each of these places.

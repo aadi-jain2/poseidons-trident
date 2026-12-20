@@ -1,4 +1,4 @@
-import Image from "next/image";
+import Carrier from "@/components/Carrier";
 import Link from "next/link";
 import { Cite, Intro, Next, Action } from "@/components/Common";
 import { materials } from "@/content/study";
@@ -18,21 +18,15 @@ export default function Science() {
           ["scale", "Applications and scale"],
         ]}
         tag="Science"
-        title={
-          <>
-            Once oil binds,
-            <br />
-            <em>what happens next?</em>
-          </>
-        }
+        title="How magnetic collection works"
       >
-        A sorbent gives oil a surface to stick to. Once the two are bound
-        together, both have to come out of the water.
+        The magnet pulls on iron in the carrier. If the oil stays bound to that
+        carrier, the two can leave the water together.
       </Intro>
       <section className="wrap story">
         <div className="eyebrow">Marine oil pollution</div>
         <div>
-          <h2>The challenge of collection</h2>
+          <h2>Collecting dispersed oil</h2>
           <p>
             Oil can strip seabird feathers of their waterproofing and expose
             fish to toxic compounds. A floating boom can contain a surface
@@ -51,26 +45,10 @@ export default function Science() {
       </section>
       <section id="materials" className="materialFeature">
         <div className="wrap split">
-          <figure className="macro">
-            <picture>
-              <source
-                media="(max-width: 780px)"
-                srcSet="/plates/magnet-small.webp"
-              />
-              <Image
-                src="/plates/magnet.webp"
-                alt="Dark carrier particles drawn toward the tip of a magnet."
-                fill
-                unoptimized
-              />
-            </picture>
-            <figcaption>Magnetic collection · Concept illustration</figcaption>
-          </figure>
+          <Carrier />
           <div>
             <div className="eyebrow">Inside the carrier</div>
-            <h2>
-              Three materials, <em>one composite.</em>
-            </h2>
+            <h2>What each component does</h2>
             <p>
               The design draws on published work combining lignin, chitosan and
               iron nanoparticles for oil capture.
@@ -94,7 +72,7 @@ export default function Science() {
         </div>
       </section>
       <section id="breakdown" className="wrap story">
-        <div className="eyebrow">A second hypothesis</div>
+        <div className="eyebrow">Biological pathway</div>
         <div>
           <h2>Capture and breakdown</h2>
           <p>
@@ -125,7 +103,7 @@ export default function Science() {
         <div className="wrap story">
           <div className="eyebrow">Beyond the laboratory</div>
           <div>
-            <h2>Where might it fit?</h2>
+            <h2>From a vessel to open water</h2>
             <p>
               A contained oily water stream at a marina or industrial facility
               could allow an operator to track what goes in and what comes back.

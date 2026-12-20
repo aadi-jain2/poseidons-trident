@@ -27,7 +27,7 @@ Playwright starts a local production server on port 3435. Leave that port free o
 
 | Page | Purpose |
 | --- | --- |
-| / | Follow a sample from the oil–water interface to collection |
+| / | Explore the material, the two measurements and the spill context |
 | /results | Distinguish oil removal, carrier recovery and unresolved oil fate |
 | /science | Examine proposed materials, mechanisms and limits |
 | /methods | Review comparison groups, possible calculations and characterization |
@@ -38,7 +38,7 @@ Playwright starts a local production server on port 3435. Leave that port free o
 ## Editing
 
 - Start with [scientific integrity](SCIENTIFIC_INTEGRITY.md) and [source requests](CONTENT_REQUIRED.md). Keep raw and private records outside this public repository.
-- `content/study.ts` holds the shared measurement definitions, observation states, material roles and illustration labels. `content/references.ts` contains stable citation IDs and DOI links.
+- `content/study.ts` holds the shared measurement definitions, observation states and material roles. `content/references.ts` contains stable citation IDs and DOI links.
 - `app/` holds server-rendered routes and metadata. Client interactions live in `components/`. Shared styles are in `app/globals.css`.
 - See the [asset inventory](ASSET_MANIFEST.md), [release notes](DELIVERY_REPORT.md) and [hosting guide](DEPLOYMENT.md).
 - The original discovery report and website-handoff folder document development history. The current website supersedes their page layouts and implementation instructions.

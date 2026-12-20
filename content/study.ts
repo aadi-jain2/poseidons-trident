@@ -2,7 +2,7 @@ export const name = "Poseidon’s Trident";
 export const description =
   "An independent study of how a magnetic lignin–chitosan material could capture oil from water and be collected after treatment.";
 export const reviewNote =
-  "The team reports laboratory tests of oil removal and material recovery. Verifying the results requires the original readings and calculations.";
+  "The team reports laboratory tests of both outcomes. The original readings and calculations are needed to verify the results.";
 export const caveat =
   "A decrease in oil measured in water alone cannot establish biodegradation.";
 type Observation =
@@ -76,23 +76,6 @@ export const materials = [
     role: "Magnetic collection",
     text: "An iron-containing phase is intended to let a magnet draw the carrier out of suspension. The fraction collected must be measured separately from the magnetic response of the material.",
     source: 14,
-  },
-];
-export const plates = [
-  {
-    key: "surface",
-    title: "Oil–water interface",
-    alt: "Amber oil at a water surface with droplets and suspended carrier below.",
-  },
-  {
-    key: "carrier",
-    title: "Oil on the carrier",
-    alt: "Conceptual close-up of oil droplets adhering to a textured carrier.",
-  },
-  {
-    key: "magnet",
-    title: "Magnetic collection",
-    alt: "Illustration of dark carrier particles gathering at a magnet.",
   },
 ];
 export const groups = [

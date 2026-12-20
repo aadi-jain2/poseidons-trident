@@ -9,14 +9,7 @@ export const metadata = meta(
 export default function Project() {
   return (
     <>
-      <Intro
-        tag="The project"
-        title={
-          <>
-            Poseidon’s <em>Trident</em>
-          </>
-        }
-      >
+      <Intro tag="The project" title="Poseidon’s Trident">
         An independent student research project at the intersection of materials
         engineering and marine biotechnology.
       </Intro>
@@ -25,14 +18,14 @@ export default function Project() {
         <div>
           <h2>Why build retrieval into the material?</h2>
           <p>
-            Imagine a carrier that binds oil well but drifts out of reach.
-            Counting only the oil left in the water would miss the new problem
-            of finding and collecting an oil-laden solid.
+            A water sample can show very little oil while the surrounding water
+            still contains oil-laden solids. That distinction led us to treat
+            collection as an engineering problem in its own right.
           </p>
           <p>
-            The team’s design gives the carrier a magnetic component so that it
-            can be pulled toward a collection point. That choice introduces a
-            second test. How much of the material can be brought back?
+            The proposed iron component gives the carrier a magnetic response.
+            We can assess collection by comparing how much carrier we put in
+            with how much comes back.
           </p>
           <p>
             There is also a trade-off in how tightly oil binds. A strong bond
@@ -44,14 +37,7 @@ export default function Project() {
           </Action>
         </div>
       </section>
-      <section
-        className="band"
-        aria-label="Illustration of oil at a water surface"
-      >
-        <span className="wrap smallTitle">
-          Oil–water interface · Concept illustration
-        </span>
-      </section>
+
       <section className="wrap story">
         <div className="eyebrow">Research priorities</div>
         <div>

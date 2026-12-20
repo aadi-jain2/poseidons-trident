@@ -1,21 +1,21 @@
 # Visual assets
 
-The images below are conceptual artwork generated for this design with OpenAI image generation. They convey neither actual sample geometry nor measured performance. No experiment photographs or data plots have been cleared for publication.
-
-| Files | Use |
+| Files | Provenance and use |
 | --- | --- |
-| public/plates/surface*.webp | Oil–water interface on Home and Project |
-| public/plates/carrier*.webp | Conceptual carrier surface on Home |
-| public/plates/magnet*.webp | Proposed magnetic collection on Home and Science |
-| public/cover.jpg | 1200 × 630 social card composed from the cover artwork and site typography |
-| app/icon.svg and components/Common.tsx | Vector favicon, wordmark symbol and arrows |
-| app/results/page.tsx | Two schematic SVGs with visible captions and adjacent definitions |
-| public/licenses/ | SIL Open Font License texts for Newsreader and IBM Plex Sans, served locally through next/font |
+| public/field*.webp | Decorative blue stipple drawing for the homepage. A seeded point distribution on a warped sphere, rendered with Canvas. It has no measured geometry or data and uses an empty text alternative. |
+| public/delta*.webp | False-color satellite image of oil around the Mississippi River Delta on May 24, 2010. See credit below. |
+| public/cover.jpg | 1200 × 630 social card using the homepage wordmark and stipple drawing. |
+| app/icon.svg and components/Common.tsx | Vector trident, wordmark and arrows. |
+| components/Carrier.tsx | Hand-coded SVG of the proposed carrier. It illustrates constituent roles. Positions, proportions and sizes are schematic. |
+| app/results/page.tsx | SVG schematics of the water sample and collected material with accompanying definitions. |
+| public/licenses/dm-sans.txt | SIL Open Font License for the local DM Sans variable font. |
 
-The small WebP variants serve mobile layouts. All three cover illustrations have a descriptive text alternative. The first scene and all research content remain accessible with scripting disabled.
+## Satellite image
 
-## Future records
+[NASA image PIA13165](https://images.nasa.gov/details/PIA13165) was acquired by ASTER aboard Terra. Credit to NASA/GSFC/METI/ERSDAC/JAROS and the U.S./Japan ASTER Science Team. [Original JPEG](https://images-assets.nasa.gov/image/PIA13165/PIA13165~orig.jpg). Resized and encoded as WebP for desktop and mobile. Oil appears silver and vegetation red. This historical image illustrates the environmental context. No link to field testing, sponsorship or endorsement is implied.
 
-For each approved photograph or measured figure, record the date, owner, usage permission, sample identifier, experimental conditions, scale, source location, caption and alt text. Preserve the originals privately. Remove private metadata from the public copy. For charts, also record the units, control, calculation, sample count and meaning of any uncertainty interval. Include an accessible data table.
+## Project records
 
-Do not publish the rough submission, alternate pitch or unrelated report. Previous illustrative assets are available in Git history.
+No experiment photographs or data plots have been cleared for publication. For each approved photograph or measured figure, record the date, owner, usage permission, sample identifier, experimental conditions, scale, source location, caption and alt text. Preserve originals privately. Remove private metadata from the public copy. For charts, also record units, control, calculation, sample count and the meaning of any uncertainty interval. Include an accessible data table.
+
+Do not publish the rough submission, alternate pitch or unrelated report.

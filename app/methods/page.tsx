@@ -16,13 +16,7 @@ export default function Methods() {
           ["properties", "Characterization"],
         ]}
         tag="Methods"
-        title={
-          <>
-            Tracing oil
-            <br />
-            <em>and carrier.</em>
-          </>
-        }
+        title="Study design"
       >
         The original design pairs diesel with simulated seawater. The
         comparisons below describe that plan. The team’s completed tests may

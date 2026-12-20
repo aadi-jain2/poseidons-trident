@@ -111,9 +111,7 @@ test("legacy links, social image and missing route", async ({ request }) => {
   );
   expect((await request.get("/absent-route")).status()).toBe(404);
 });
-test("navigate mobile menu, artwork and source search by keyboard", async ({
-  page,
-}) => {
+test("navigate mobile menu and source search by keyboard", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/");
@@ -123,19 +121,7 @@ test("navigate mobile menu, artwork and source search by keyboard", async ({
   await page.keyboard.press("Escape");
   await expect(toggle).toBeFocused();
   await expect(page.locator(".compact nav")).toBeHidden();
-  for (const title of [
-    "Oil on the carrier",
-    "Magnetic collection",
-    "Oil–water interface",
-  ]) {
-    await page
-      .getByRole("button", { name: "Next illustration" })
-      .press("Space");
-    await expect(page.locator(".legend")).toContainText(title);
-    await page
-      .locator(".scene img")
-      .evaluate((img: HTMLImageElement) => img.decode());
-  }
+  await expect(page.locator(".field img")).toBeVisible();
   await toggle.press("Enter");
   await page.locator(".compact nav").getByText("Sources").press("Enter");
   const field = page.getByRole("searchbox");

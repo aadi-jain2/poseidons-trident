@@ -50,7 +50,7 @@ export function meta(
       url: siteUrl + "/cover.jpg",
       width: 1200,
       height: 630,
-      alt: "Poseidon’s Trident — oil capture and material recovery. Concept illustration of oil in water.",
+      alt: "Poseidon’s Trident — magnetic materials for oil removal.",
     },
   ];
   return {

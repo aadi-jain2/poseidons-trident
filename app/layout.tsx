@@ -7,23 +7,9 @@ import { name, description } from "@/content/study";
 import { siteUrl, links, contact, preview } from "@/lib/site";
 import "./globals.css";
 
-const display = localFont({
-  src: [
-    {
-      path: "../node_modules/@fontsource/newsreader/files/newsreader-latin-400-normal.woff2",
-      style: "normal",
-    },
-    {
-      path: "../node_modules/@fontsource/newsreader/files/newsreader-latin-400-italic.woff2",
-      style: "italic",
-    },
-  ],
-  variable: "--display",
-  adjustFontFallback: "Times New Roman",
-});
 const body = localFont({
-  src: "../node_modules/@fontsource-variable/ibm-plex-sans/files/ibm-plex-sans-latin-wght-normal.woff2",
-  weight: "100 700",
+  src: "../node_modules/@fontsource-variable/dm-sans/files/dm-sans-latin-wght-normal.woff2",
+  weight: "100 1000",
   variable: "--body",
 });
 export const metadata: Metadata = {
@@ -34,7 +20,7 @@ export const metadata: Metadata = {
 };
 export default function Layout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={display.variable + " " + body.variable}>
+    <html lang="en" className={body.variable}>
       <body>
         <script
           type="application/ld+json"
@@ -89,9 +75,8 @@ export default function Layout({ children }: { children: React.ReactNode }) {
             </div>
             <div className="fine">
               <span>
-                AI tools assisted with site development and conceptual
-                illustrations. Illustrations do not depict laboratory
-                observations.
+                AI tools assisted with writing, design and development. The
+                diagrams are schematic.
               </span>
               <a href="#main">
                 Back to top <Arrow direction="up" />
