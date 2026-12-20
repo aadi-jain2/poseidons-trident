@@ -46,3 +46,6 @@ next-env.d.ts
 /tmp/
 *.pdf
 Poseidons-Trident-Website-Handoff.zip
+
+/test-results/
+/playwright-report/

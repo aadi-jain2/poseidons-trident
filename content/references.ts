@@ -1,16 +1,8 @@
-import type { Reference } from "./types";
-
-/**
- * The 14 verified, IEEE-formatted references from
- * `website-handoff/04_SCIENTIFIC_EVIDENCE.md`. These are the only citations
- * used on the site. The project's own draft document cites five additional
- * raw links that have not been independently verified for this build; they
- * are logged in `CONTENT_REQUIRED.md`, not cited here.
- */
 export const references: Reference[] = [
   {
     id: "hazen-2016-marine",
     ieeeNumber: 1,
+    note: "Background on the conditions that affect the fate of oil at sea.",
     authors: "T. C. Hazen, R. C. Prince, and N. Mahmoudi",
     title: "Marine oil biodegradation",
     venue: "Environmental Science & Technology",
@@ -21,8 +13,6 @@ export const references: Reference[] = [
     doi: "10.1021/acs.est.5b03333",
     url: "https://doi.org/10.1021/acs.est.5b03333",
     keywords: ["oil biodegradation", "marine"],
-    howItInformedProject:
-      "Establishes the general marine-biodegradation background and constraints referenced on /research.",
   },
   {
     id: "rojo-2009-alkanes",
@@ -37,7 +27,6 @@ export const references: Reference[] = [
     doi: "10.1111/j.1462-2920.2009.01948.x",
     url: "https://doi.org/10.1111/j.1462-2920.2009.01948.x",
     keywords: ["oil biodegradation", "alkane metabolism"],
-    howItInformedProject: "Source for the alkane-oxidation metabolic pathway described on /design.",
   },
   {
     id: "varjani-2017-microbial",
@@ -55,8 +44,10 @@ export const references: Reference[] = [
   {
     id: "dombrowski-2016-metabolic",
     ieeeNumber: 4,
-    authors: "N. Dombrowski, J. A. Donaho, T. Gutierrez, K. W. Seitz, A. P. Teske, and B. J. Baker",
-    title: "Reconstructing metabolic pathways of hydrocarbon-degrading bacteria from the Deepwater Horizon oil spill",
+    authors:
+      "N. Dombrowski, J. A. Donaho, T. Gutierrez, K. W. Seitz, A. P. Teske, and B. J. Baker",
+    title:
+      "Reconstructing metabolic pathways of hydrocarbon-degrading bacteria from the Deepwater Horizon oil spill",
     venue: "Nature Microbiology",
     volume: "1",
     issue: "7",
@@ -83,8 +74,10 @@ export const references: Reference[] = [
   {
     id: "wang-2019-bacillus",
     ieeeNumber: 6,
+    note: "Results for strain BL-27 cannot establish activity in the proposed carrier.",
     authors: "D. Wang, J. Lin, J. Lin, W. Wang, and S. Li",
-    title: "Biodegradation of petroleum hydrocarbons by Bacillus subtilis BL-27, a strain with weak hydrophobicity",
+    title:
+      "Biodegradation of petroleum hydrocarbons by Bacillus subtilis BL-27, a strain with weak hydrophobicity",
     venue: "Molecules",
     volume: "24",
     issue: "17",
@@ -93,14 +86,14 @@ export const references: Reference[] = [
     doi: "10.3390/molecules24173021",
     url: "https://doi.org/10.3390/molecules24173021",
     keywords: ["b. subtilis", "oil biodegradation"],
-    howItInformedProject:
-      "Directly relevant strain precedent: a documented B. subtilis strain with confirmed hydrocarbon-degrading activity, used to support the plausibility of pathway B without implying every strain behaves this way.",
   },
   {
     id: "barreto-2010-spores",
     ieeeNumber: 7,
+    note: "A precedent for using chitosan to hold spores.",
     authors: "R. V. G. Barreto et al.",
-    title: "New approach for petroleum hydrocarbon degradation using bacterial spores entrapped in chitosan beads",
+    title:
+      "New approach for petroleum hydrocarbon degradation using bacterial spores entrapped in chitosan beads",
     venue: "Bioresource Technology",
     volume: "101",
     issue: "7",
@@ -109,13 +102,13 @@ export const references: Reference[] = [
     doi: "10.1016/j.biortech.2009.11.004",
     url: "https://doi.org/10.1016/j.biortech.2009.11.004",
     keywords: ["immobilization", "chitosan", "b. subtilis"],
-    howItInformedProject: "Closest direct precedent for entrapping spores in a chitosan matrix, informing the immobilization design on /design.",
   },
   {
     id: "mehrotra-2021-review",
     ieeeNumber: 8,
     authors: "T. Mehrotra et al.",
-    title: "Use of immobilized bacteria for environmental bioremediation: A review",
+    title:
+      "Use of immobilized bacteria for environmental bioremediation: A review",
     venue: "Journal of Environmental Chemical Engineering",
     volume: "9",
     issue: "5",
@@ -129,7 +122,8 @@ export const references: Reference[] = [
     id: "partovinia-2018-review",
     ieeeNumber: 9,
     authors: "A. Partovinia and B. Rasekh",
-    title: "Review of the immobilized microbial cell systems for bioremediation of petroleum hydrocarbons polluted environments",
+    title:
+      "Review of the immobilized microbial cell systems for bioremediation of petroleum hydrocarbons polluted environments",
     venue: "Critical Reviews in Environmental Science and Technology",
     volume: "48",
     issue: "1",
@@ -142,7 +136,9 @@ export const references: Reference[] = [
   {
     id: "partovinia-2023-mass-transfer",
     ieeeNumber: 10,
-    authors: "A. Partovinia, E. Khanpour-Alikelayeh, A. Talebi, and H. Kermanian",
+    note: "Explains why transport through a matrix can limit a biological process.",
+    authors:
+      "A. Partovinia, E. Khanpour-Alikelayeh, A. Talebi, and H. Kermanian",
     title:
       "Improving mass transfer rates in microbial cell immobilization system for environmental applications: Synergistic interaction of cells on crude oil biodegradation",
     venue: "Journal of Environmental Management",
@@ -152,13 +148,13 @@ export const references: Reference[] = [
     doi: "10.1016/j.jenvman.2022.116729",
     url: "https://doi.org/10.1016/j.jenvman.2022.116729",
     keywords: ["immobilization", "mass transfer", "oil biodegradation"],
-    howItInformedProject: "Basis for the diffusion-limitation limitation disclosed on /design and /methods.",
   },
   {
     id: "dellagnezze-2016-mesocosm",
     ieeeNumber: 11,
     authors: "B. M. Dellagnezze et al.",
-    title: "Bioaugmentation strategy employing a microbial consortium immobilized in chitosan beads for oil degradation in mesocosm scale",
+    title:
+      "Bioaugmentation strategy employing a microbial consortium immobilized in chitosan beads for oil degradation in mesocosm scale",
     venue: "Marine Pollution Bulletin",
     volume: "107",
     issue: "1",
@@ -171,8 +167,10 @@ export const references: Reference[] = [
   {
     id: "fomina-2014-biosorption",
     ieeeNumber: 12,
+    note: "Helps distinguish binding at a surface from other forms of uptake.",
     authors: "M. Fomina and G. M. Gadd",
-    title: "Biosorption: Current perspectives on concept, definition and application",
+    title:
+      "Biosorption: Current perspectives on concept, definition and application",
     venue: "Bioresource Technology",
     volume: "160",
     pages: "3-14",
@@ -180,13 +178,14 @@ export const references: Reference[] = [
     doi: "10.1016/j.biortech.2013.12.102",
     url: "https://doi.org/10.1016/j.biortech.2013.12.102",
     keywords: ["biosorption", "terminology"],
-    howItInformedProject: "Source for the biosorption/adsorption terminology distinctions used throughout the site.",
   },
   {
     id: "pete-2023-lignin-interface",
     ieeeNumber: 13,
+    note: "Studies a different organism at a hexadecane–water interface. Diesel contains a mixture of compounds.",
     authors: "A. J. Pete, J. G. Lee, M. G. Benton, and B. Bharti",
-    title: "Chitosan-coated lignin nanoparticles enhance adsorption and proliferation of Alcanivorax borkumensis at the hexadecane-water interface",
+    title:
+      "Chitosan-coated lignin nanoparticles enhance adsorption and proliferation of Alcanivorax borkumensis at the hexadecane-water interface",
     venue: "ACS ES&T Engineering",
     volume: "3",
     issue: "9",
@@ -195,14 +194,14 @@ export const references: Reference[] = [
     doi: "10.1021/acsestengg.3c00109",
     url: "https://doi.org/10.1021/acsestengg.3c00109",
     keywords: ["lignin", "chitosan", "interface", "immobilization"],
-    howItInformedProject:
-      "The single most directly relevant literature precedent: chitosan-coated lignin nanoparticles used to localize hydrocarbon-degrading bacteria at an oil-water interface. Also the one reference the project's own draft cites that matches this verified list.",
   },
   {
     id: "elrabey-2023-magnetic-composite",
     ieeeNumber: 14,
+    note: "A published example of magnetic oil capture with related materials. Its results belong to that study.",
     authors: "H. A. El Rabey et al.",
-    title: "Magnetic biopolymers' nanocomposites from chitosan, lignin and phycosynthesized iron nanoparticles to remediate water from polluting oil",
+    title:
+      "Magnetic biopolymers' nanocomposites from chitosan, lignin and phycosynthesized iron nanoparticles to remediate water from polluting oil",
     venue: "International Journal of Biological Macromolecules",
     volume: "251",
     pages: "art. 126318",
@@ -210,11 +209,41 @@ export const references: Reference[] = [
     doi: "10.1016/j.ijbiomac.2023.126318",
     url: "https://doi.org/10.1016/j.ijbiomac.2023.126318",
     keywords: ["magnetic recovery", "lignin", "chitosan", "iron nanoparticles"],
-    howItInformedProject:
-      "Closest published analogue to the full lignin-chitosan-iron system; demonstrates oil adsorption and magnetic recovery in laboratory batch tests but does not include microbial immobilization, which is the gap this project targets.",
   },
 ];
 
-export function getReferenceById(id: string): Reference | undefined {
-  return references.find((r) => r.id === id);
+export interface Reference {
+  id: string;
+  /** IEEE-style numeric label, e.g. "[1]" */
+  ieeeNumber: number;
+  authors: string;
+  title: string;
+  venue: string;
+  volume?: string;
+  issue?: string;
+  pages?: string;
+  year: number;
+  doi: string;
+  url: string;
+  /** Free-text keywords used by the /references filter UI. */
+  keywords: string[];
+  /** Why this external study matters to the proposed design. */
+  note?: string;
 }
+export const contextSources = [
+  {
+    title: "How does oil impact marine life?",
+    by: "NOAA",
+    url: "https://oceanservice.noaa.gov/facts/oilimpacts.html",
+  },
+  {
+    title: "Spill containment methods",
+    by: "NOAA",
+    url: "https://response.restoration.noaa.gov/oil-and-chemical-spills/oil-spills/spill-containment-methods.html",
+  },
+  {
+    title: "Use of sorbent materials in oil spill response",
+    by: "ITOPF",
+    url: "https://www.itopf.org/knowledge-resources/documents-guides/tip-08-use-of-sorbent-materials-in-oil-spill-response/",
+  },
+];

@@ -1,66 +1,86 @@
-import type { Metadata } from "next";
-import { project } from "@/content/project";
-import { LastUpdated } from "@/components/LastUpdated";
-import { contactHref } from "@/lib/utils";
-
-export const metadata: Metadata = {
-  title: "About",
-  description: "Motivation, future direction, and contact.",
-  alternates: { canonical: "/about" },
-};
-
-export default function AboutPage() {
+import Link from "next/link";
+import { Intro, Action, Arrow, Next } from "@/components/Common";
+import { meta, contact } from "@/lib/site";
+export const metadata = meta(
+  "/about",
+  "The project",
+  "The independent student research behind Poseidon’s Trident, the engineering decisions and the open questions.",
+);
+export default function Project() {
   return (
-    <div className="mx-auto max-w-[820px] px-5 py-14 sm:px-8">
-      <p className="font-mono text-xs uppercase tracking-wide text-marine-600">About</p>
-      <h1 className="mt-2 font-serif text-3xl text-ocean-950 sm:text-4xl">About this project</h1>
-      <LastUpdated date={project.lastUpdated} className="mt-3 font-mono text-xs uppercase tracking-wide text-muted-ink" />
-
-      <section className="mt-10">
-        <h2 className="font-serif text-2xl text-ocean-950">What this is</h2>
-        <p className="mt-3 max-w-[65ch] leading-relaxed">
-          {project.fullTitle} is an independent student research project in environmental biotechnology
-          and materials engineering, investigating whether a recoverable lignin-chitosan-iron carrier can
-          combine oil adsorption with immobilized microbial biodegradation and magnetic recovery.
-        </p>
+    <>
+      <Intro
+        tag="The project"
+        title={
+          <>
+            Poseidon’s <em>Trident</em>
+          </>
+        }
+      >
+        An independent student research project at the intersection of materials
+        engineering and marine biotechnology.
+      </Intro>
+      <section className="wrap story" id="decisions">
+        <div className="eyebrow">Design decisions</div>
+        <div>
+          <h2>Why build retrieval into the material?</h2>
+          <p>
+            Imagine a carrier that binds oil well but drifts out of reach.
+            Counting only the oil left in the water would miss the new problem
+            of finding and collecting an oil-laden solid.
+          </p>
+          <p>
+            The team’s design gives the carrier a magnetic component so that it
+            can be pulled toward a collection point. That choice introduces a
+            second test. How much of the material can be brought back?
+          </p>
+          <p>
+            There is also a trade-off in how tightly oil binds. A strong bond
+            could help retain oil during collection but make it harder to remove
+            from the carrier before another use.
+          </p>
+          <Action href="/results" style="dark">
+            See both measurements
+          </Action>
+        </div>
       </section>
-
-      <section className="mt-10">
-        <h2 className="font-serif text-2xl text-ocean-950">Why this problem</h2>
-        <p className="mt-3 max-w-[65ch] leading-relaxed text-muted-ink">
-          [PLACEHOLDER: the source materials do not document the intellectual motivation behind choosing
-          marine oil-spill remediation. Confirm with the research team -- this is valuable context for
-          readers and is currently missing.]
-        </p>
+      <section
+        className="band"
+        aria-label="Illustration of oil at a water surface"
+      >
+        <span className="wrap smallTitle">
+          Oil–water interface · Concept illustration
+        </span>
       </section>
-
-      <section className="mt-10">
-        <h2 className="font-serif text-2xl text-ocean-950">Skills developed</h2>
-        <p className="mt-3 max-w-[65ch] leading-relaxed text-muted-ink">
-          [PLACEHOLDER: confirm specific technical and research skills developed, e.g. nanoparticle
-          synthesis, characterization techniques, literature review, or experimental design.]
-        </p>
+      <section className="wrap story">
+        <div className="eyebrow">Research priorities</div>
+        <div>
+          <h2>Questions for collaborators</h2>
+          <p>
+            For analytical chemists, the central question is how to account for
+            oil across the water, the collected carrier and other surfaces. For
+            materials researchers, it is how to distinguish the mass of the
+            carrier from the water, salts and oil it retains.
+          </p>
+          <p>
+            Those questions shape how the team will evaluate the{" "}
+            <Link prefetch={false} href="/methods#recovery">
+              recovery measurement
+            </Link>{" "}
+            and what evidence it would need to study reuse.
+          </p>
+          {contact ? (
+            <a className="action dark" href={contact}>
+              Contact the team <Arrow direction="diagonal" />
+            </a>
+          ) : (
+            <Action style="dark" href="/brief">
+              Read the research brief
+            </Action>
+          )}
+        </div>
       </section>
-
-      <section className="mt-10">
-        <h2 className="font-serif text-2xl text-ocean-950">Future research questions</h2>
-        <ul className="mt-3 max-w-[65ch] list-disc space-y-1.5 pl-5 leading-relaxed">
-          <li>Does bacterial immobilization actually reduce secondary bacterial dispersal, relative to free cells?</li>
-          <li>Can biodegradation be distinguished from adsorption using lines of evidence beyond UV-Vis absorbance?</li>
-          <li>Does the carrier retain adsorption capacity and microbial activity across multiple reuse cycles?</li>
-        </ul>
-      </section>
-
-      <section className="mt-10">
-        <h2 className="font-serif text-2xl text-ocean-950">Contact</h2>
-        <p className="mt-3 max-w-[65ch] leading-relaxed">
-          <a href={contactHref} className="text-marine-600 underline-offset-2 hover:underline">
-            {contactHref.replace("mailto:", "")}
-          </a>{" "}
-          -- configure a real, privacy-safe contact method before launch. This site does not collect visitor
-          data.
-        </p>
-      </section>
-    </div>
+      <Next href="/science">Inside the science</Next>
+    </>
   );
 }

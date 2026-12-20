@@ -1,13 +1,13 @@
 # Content Required — Open Items Before Publication
 
-This file lists every fact the website currently represents as a placeholder because it could not be verified from `website-handoff/`, the original project source documents, or explicit instructions from the site owner. **Nothing in this list has been filled in silently.** Replace each item with verified information (or an explicit decision to omit it) before the site is treated as launch-ready. Cross-reference `website-handoff/06_CONTENT_AND_LAUNCH_CHECKLIST.md` for the full launch checklist.
+This is an editorial intake list. The site omits unapproved material. Keep source files private. For the reported tests, start with the submitted results page and original calculation sheet. Confirm the amount of oil removed from the water and the share of treatment material collected separately. Supply supporting records for any competition stage, including the official name, category, year and exact decision.
 
 ## Identity and authorship
 
 - [ ] Final title spelling/punctuation: "Poseidon's Trident" vs. "POSEIDON'S TRIDENT" vs. "Poseidon Trident" (all three appear in source materials).
 - [ ] Confirm subtitle / final one-line public description.
 - [ ] Research dates (start date, current date range).
-- [ ] Exact current research status label (site currently uses "Experimental planning" based on future-tense methods language in the draft — confirm or correct).
+- [ ] Confirm which tests the team completed and supply their dates and original records.
 - [ ] Adult sponsor / mentor name and exact contribution, if the site is to name one (per `01_PROJECT_BRIEF.md` §15).
 - [ ] Each team member's exact individual contribution and specific pivotal decisions, if a contribution statement is to be published.
 - [ ] Whether work was performed at an external laboratory (yes/no + details).
@@ -17,7 +17,7 @@ This file lists every fact the website currently represents as a placeholder bec
 
 ## Scientific definition
 
-- [ ] Single, exact, final wording of the research question and hypothesis (site currently uses the working forms from `01_PROJECT_BRIEF.md` §6–7, explicitly labelled "working"/unverified).
+- [ ] Check the research question and hypothesis against the final submission.
 - [ ] *B. subtilis* strain identity, source, and identity-confirmation method (spores vs. vegetative cells not fully disambiguated — draft says "spores").
 - [ ] Iron-nanoparticle synthesis route: "biosynthesised" vs. "physcosynthesized" — the draft uses both terms; neither is confirmed as final.
 - [ ] Final measured carrier dimensions/architecture (bead, gel, coating, or aggregate) — not yet characterized.
@@ -67,5 +67,5 @@ This file lists every fact the website currently represents as a placeholder bec
 
 ## Competition compliance
 
-- [ ] Confirm target competition(s) and their AI-development-tool disclosure requirements (the site ships with the suggested editable disclosure from `05_CURSOR_MASTER_PROMPT.md`; wording must be reviewed against the actual competition's rules).
+- [ ] Check the footer disclosure against the applicable competition requirements before submitting.
 - [ ] Confirm which documents/forms may be public.

@@ -1,3 +1,5 @@
+> Historical snapshot of the original design. See README.md for the current site and SCIENTIFIC_INTEGRITY.md for evidence requirements.
+
 # Discovery Report — Poseidon's Trident Website
 
 Date of this discovery pass: 2026-08-06. This report is the Phase 1 deliverable required by `website-handoff/05_CURSOR_MASTER_PROMPT.md` before any application code was written.

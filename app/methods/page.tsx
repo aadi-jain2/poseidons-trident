@@ -1,111 +1,155 @@
-import type { Metadata } from "next";
-import { methodSteps, experimentalGroups } from "@/content/methods";
-import { MethodFlow } from "@/components/MethodFlow";
-import { ExperimentGroupTable } from "@/components/ExperimentGroupTable";
-import { LimitationCallout } from "@/components/LimitationCallout";
-import { Species } from "@/components/Species";
-import { LastUpdated } from "@/components/LastUpdated";
-import { project } from "@/content/project";
-
-export const metadata: Metadata = {
-  title: "Methods",
-  description: "Workflow, experimental groups, controls, measurements, safety, and statistics.",
-  alternates: { canonical: "/methods" },
-};
-
-export default function MethodsPage() {
+import { Intro, Action, Next } from "@/components/Common";
+import { groups, measures } from "@/content/study";
+import { meta } from "@/lib/site";
+export const metadata = meta(
+  "/methods",
+  "Methods",
+  "Review the proposed comparisons, possible calculation bases and limitations of measuring oil in water and retrieving a magnetic carrier.",
+);
+export default function Methods() {
   return (
-    <div className="mx-auto max-w-[1020px] px-5 py-14 sm:px-8">
-      <p className="font-mono text-xs uppercase tracking-wide text-marine-600">Methods</p>
-      <h1 className="mt-2 font-serif text-3xl text-ocean-950 sm:text-4xl">
-        Experimental workflow
-      </h1>
-      <LastUpdated date={project.lastUpdated} className="mt-3 font-mono text-xs uppercase tracking-wide text-muted-ink" />
-
-      <section className="mt-10">
-        <h2 className="font-serif text-2xl text-ocean-950">Plain-language overview</h2>
-        <p className="mt-3 max-w-[70ch] leading-relaxed">
-          Two nanoparticle populations -- one from lignin, one from chitosan -- are made separately.{" "}
-          <Species>Bacillus subtilis</Species> spores are mixed into the chitosan population before it
-          finishes forming, so the spores end up embedded in the matrix rather than glued on afterward. The
-          lignin and chitosan populations are then combined, iron nanoparticles are attached so the whole
-          thing responds to a magnet, and a chemical crosslinker locks the structure together. The finished
-          material is planned to be tested against diesel oil in salt water, alongside three comparison
-          groups that isolate the carrier&apos;s physical effect from the bacteria&apos;s biological effect.
-        </p>
-        <details className="mt-6 border border-ocean-800/15 bg-paper-100/40 p-4">
-          <summary className="min-h-11 cursor-pointer font-mono text-xs uppercase tracking-wide text-marine-600">
-            Show technical protocol
-          </summary>
-          <div className="mt-4">
-            <MethodFlow steps={methodSteps} />
-          </div>
-        </details>
-      </section>
-
-      <section className="mt-12">
-        <h2 className="font-serif text-2xl text-ocean-950">Experimental groups, variables, and controls</h2>
-        <p className="mt-3 max-w-[70ch] leading-relaxed text-muted-ink">
-          The project&apos;s draft confirms four groups. A scientifically informative design would typically
-          also include a sterile/killed-cell control and an oil-free instrument blank (shown below as
-          &ldquo;proposed&rdquo;) to more cleanly separate passive binding from living-cell activity; these
-          have not yet been adopted into the project&apos;s protocol.
-        </p>
-        <div className="mt-5">
-          <ExperimentGroupTable groups={experimentalGroups} />
+    <>
+      <Intro
+        index={[
+          ["comparisons", "Study groups"],
+          ["removal", "Calculations"],
+          ["properties", "Characterization"],
+        ]}
+        tag="Methods"
+        title={
+          <>
+            Tracing oil
+            <br />
+            <em>and carrier.</em>
+          </>
+        }
+      >
+        The original design pairs diesel with simulated seawater. The
+        comparisons below describe that plan. The team’s completed tests may
+        differ.
+      </Intro>
+      <section id="comparisons" className="wrap story">
+        <div className="eyebrow">Proposed comparisons</div>
+        <div>
+          <h2>What changes with treatment?</h2>
+          <p>
+            Some oil can leave a sample even without a carrier. The design sets
+            out four groups to distinguish that background change from the
+            effect of each component.
+          </p>
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Group</th>
+                <th scope="col">What it can help identify</th>
+              </tr>
+            </thead>
+            <tbody>
+              {groups.map(([g, t]) => (
+                <tr key={g}>
+                  <th scope="row">{g}</th>
+                  <td>{t}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          <p className="note">
+            The plan also suggests a blank to check for signal from the material
+            itself and a nonviable comparison to explore passive binding. The
+            available record does not establish which groups were run.
+          </p>
         </div>
       </section>
-
-      <section className="mt-12">
-        <h2 className="font-serif text-2xl text-ocean-950">Conditions and parameters</h2>
-        <p className="mt-3 max-w-[70ch] leading-relaxed text-muted-ink">
-          The following have not yet been confirmed in the project draft and are required before the
-          protocol can be considered reproducible: biological/technical replicate counts; oil concentration;
-          carrier dose; inoculum concentration; temperature, pH, salinity, agitation, and aeration;
-          incubation and sampling time points; and the magnetic-separation procedure. See{" "}
-          CONTENT_REQUIRED.md.
-        </p>
+      <section className="deep">
+        <div className="wrap story">
+          <div className="eyebrow">Measurement</div>
+          <div>
+            <h2>Reading the water sample</h2>
+            <p>
+              The plan considers ultraviolet–visible spectroscopy, which
+              measures how much light passes through a sample at different
+              wavelengths. Converting that signal to oil concentration requires
+              a calibration for the oil and water under study.
+            </p>
+            <p>
+              Suspended particles can scatter light. Settling can change which
+              fraction reaches the instrument. To evaluate a reading, we need
+              the calibration, background correction, sampling point and elapsed
+              time.
+            </p>
+          </div>
+        </div>
       </section>
-
-      <section className="mt-12">
-        <h2 className="font-serif text-2xl text-ocean-950">Analytical measurements</h2>
-        <p className="mt-3 max-w-[70ch] leading-relaxed">
-          Characterization: SEM (morphology), FTIR (functional-group analysis), VSM (magnetic behavior),
-          zeta potential (electrostatic-assembly confirmation), swellability analysis (network response).
-          Oil removal: UV-Vis spectroscopy against a calibration curve for diesel in simulated seawater.
-        </p>
-        <LimitationCallout>
-          UV-Vis absorbance alone can estimate residual oil after calibration, but cannot by itself
-          distinguish adsorption, emulsification, settling, scattering, or biodegradation. Stronger evidence
-          for biodegradation specifically would require additional lines of evidence not yet in the
-          protocol (e.g. sterile controls, oxygen consumption/CO2 production, or metabolite formation).
-        </LimitationCallout>
+      <div className="wrap bases">
+        <div className="eyebrow">Possible calculation bases</div>
+        {measures.map((m, i) => (
+          <section className="basis" id={m.id} key={m.id}>
+            <div>
+              <h2>{m.title}</h2>
+              <div className="equation">
+                <span>100 × </span>
+                <span>
+                  <span>
+                    {i === 0
+                      ? "Baseline concentration − final concentration"
+                      : "Dry carrier mass retrieved"}
+                  </span>
+                  <span>
+                    {i === 0
+                      ? "Baseline concentration"
+                      : "Dry carrier mass introduced"}
+                  </span>
+                </span>
+              </div>
+            </div>
+            <div>
+              <p>{m.method}</p>
+              <Action href={"/results#" + m.id} style="textLink">
+                Interpret {m.title.toLowerCase()}
+              </Action>
+            </div>
+          </section>
+        ))}
+      </div>
+      <section className="materialFeature" id="properties">
+        <div className="wrap split">
+          <div>
+            <div className="eyebrow">Characterization</div>
+            <h2>
+              What would establish <em>material properties?</em>
+            </h2>
+            <p>
+              These techniques appear in the design. The public record contains
+              no corresponding measurements. Even a strong magnetic response in
+              a material test cannot tell us how much carrier an operator will
+              collect.
+            </p>
+          </div>
+          <dl className="inventory">
+            <div>
+              <dt>Electron microscopy</dt>
+              <dd>Surface and particle shape</dd>
+            </div>
+            <div>
+              <dt>Infrared spectroscopy</dt>
+              <dd>Chemical functional groups</dd>
+            </div>
+            <div>
+              <dt>Magnetometry</dt>
+              <dd>Response to a magnetic field</dd>
+            </div>
+            <div>
+              <dt>Zeta potential</dt>
+              <dd>Electrokinetic behavior in suspension</dd>
+            </div>
+            <div>
+              <dt>Swelling</dt>
+              <dd>Fluid uptake by the matrix</dd>
+            </div>
+          </dl>
+        </div>
       </section>
-
-      <section className="mt-12">
-        <h2 className="font-serif text-2xl text-ocean-950">Statistical analysis</h2>
-        <p className="mt-3 max-w-[70ch] leading-relaxed text-muted-ink">
-          [PLACEHOLDER: no statistical analysis plan is documented in the project draft. Confirm the
-          intended test(s), significance threshold, and how replicate variability will be reported before
-          publication.]
-        </p>
-      </section>
-
-      <section className="mt-12">
-        <h2 className="font-serif text-2xl text-ocean-950">Biosafety and waste handling</h2>
-        <p className="mt-3 max-w-[70ch] leading-relaxed text-muted-ink">
-          [PLACEHOLDER: confirm biosafety approval status and waste-handling procedure. This site does not
-          publish protocol details that have not been confirmed as safe to share publicly.]
-        </p>
-      </section>
-
-      <section className="mt-12">
-        <h2 className="font-serif text-2xl text-ocean-950">Reproducibility information</h2>
-        <p className="mt-3 max-w-[70ch] leading-relaxed text-muted-ink">
-          Once confirmed, exact reagent sources, equipment models, and calibration procedures will be
-          documented here so the protocol can be independently reproduced.
-        </p>
-      </section>
-    </div>
+      <Next href="/references">Explore the sources</Next>
+    </>
   );
 }
