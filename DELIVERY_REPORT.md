@@ -6,7 +6,22 @@ The overview explains how lignin, chitosan and iron contribute to oil collection
 
 The review branch preserves five older routes through redirects. The public origin defaults to the existing Vercel site. Preview builds suppress indexing. There is no tracking, CMS, submission form or production deployment step in this repository.
 
-## Checks on the review build
+## Homepage design references
+
+The [archived captures](https://github.com/Danil0v3s/ui-catalogue/blob/main/tags/Biotech.md) may differ from today's sites. No artwork or code from them is used.
+
+- [Cradle](https://www.cradle.bio/) moves from a single protein engineering proposition to a view of its software. Here the first question leads straight into a demonstration of the proposed mechanism. [Seed announcement](https://www.cradle.bio/blog/cradle-raises-5m)
+- [Profluent](https://www.profluent.bio/) makes protein structure central to the identity. Our carrier and oil drawings recur in the two measurements so visitors can follow each material. [Seed announcement](https://bio.bakarlabs.org/profluent-announces-launch-with-seed-round/)
+- Reshape makes the instrument itself the focal point. Our drawing shows the idea of magnetic collection. It does not depict a specific prototype.
+
+## Reviewing the interactive version
+
+Check the three radio controls with the arrow keys, with motion reduced, and with scripting disabled. Unbound oil should stay visible as the magnet approaches. Inspect the narrow layout, particularly label and droplet spacing. Use the commands in README.md to run the expanded checks.
+
+## Checks completed on the previous revision (a1babb2)
+
+These checks predate the interactive homepage.
+
 
 - A clean install, lint, TypeScript validation and a production build completed on Node 24. The dependency audit reported no known vulnerabilities at the time of review.
 - The Chromium suite covers layout from 320 through 1920 CSS pixels, metadata, image loading, automated accessibility scans, no-script links, redirects, keyboard controls, reference filtering, citation targeting, print action and both evidence paths.

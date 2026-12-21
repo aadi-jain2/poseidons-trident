@@ -2,9 +2,10 @@
 
 | Files | Provenance and use |
 | --- | --- |
-| public/field*.webp | Decorative blue stipple drawing for the homepage. A seeded point distribution on a warped sphere, rendered with Canvas. It has no measured geometry or data and uses an empty text alternative. |
+| public/mechanism/*.png | Original digital stipple drawings of a collector, suspended specks, three carrier shapes and an oil droplet. The blue carrier and orange oil are illustrative. The carrier textures, droplet counts, distances, timing and paths in components/Mechanism.tsx are schematic. They convey no observations or performance values. |
 | public/delta*.webp | False-color satellite image of oil around the Mississippi River Delta on May 24, 2010. See credit below. |
-| public/cover.jpg | 1200 × 630 social card using the homepage wordmark and stipple drawing. |
+| public/collection.png | 1200 × 630 social image composed from the same drawings in the collection position. |
+| public/field*.webp and public/cover.jpg | Previous decorative artwork retained for old links. |
 | app/icon.svg and components/Common.tsx | Vector trident, wordmark and arrows. |
 | components/Carrier.tsx | Hand-coded SVG of the proposed carrier. It illustrates constituent roles. Positions, proportions and sizes are schematic. |
 | app/results/page.tsx | SVG schematics of the water sample and collected material with accompanying definitions. |

@@ -1,0 +1,203 @@
+/* Desktop puts the drawing alongside the introduction. On phones the
+   diagram and its control stay together, in normal reading order. */
+.experiment {
+  --water: #dceff9;
+  --blue: #0d42c4;
+  --dark: #0a2446;
+  --edge: min(1660px, 100% - var(--gutter) * 2);
+  color: var(--dark);
+}
+.viewport {
+  position: absolute;
+  inset: 0 0 auto;
+  height: var(--scene-height);
+  overflow: hidden;
+  pointer-events: none;
+}
+.drawing {
+  width: 74vw;
+  aspect-ratio: 1000 / 610;
+  position: absolute;
+  top: 0;
+  left: calc(50% - min(11vw, 203px));
+}
+.magnet, .drift {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  transition: transform 850ms cubic-bezier(.3, 0, .15, 1), opacity 450ms;
+}
+.particle, .drop {
+  position: absolute;
+  aspect-ratio: 1;
+  background: url("/mechanism/carrier-a.png") center / contain no-repeat;
+  transition: transform 950ms cubic-bezier(.35, 0, .2, 1);
+}
+.particle:nth-of-type(3n+2) {background-image: url("/mechanism/carrier-b.png")}
+.particle:nth-of-type(3n) {background-image: url("/mechanism/carrier-c.png")}
+.drop {background-image: url("/mechanism/oil.png")}
+.key {
+  display: flex;
+  position: absolute;
+  bottom: 8%;
+  right: max(var(--gutter), (100% - 1660px) / 2);
+  gap: 24px;
+  font-size: 14px;
+  font-weight: 550;
+}
+.key span {display: flex; align-items: center; gap: 8px}
+.key span::before {
+  content: "";
+  width: 17px;
+  height: 17px;
+  background: url("/mechanism/oil.png") center / 13px no-repeat;
+}
+.key span + span::before {
+  background: url("/mechanism/carrier-c.png") center / 23px no-repeat;
+}
+.controls {
+  margin: 0;
+  max-width: none;
+  background: var(--water);
+  color: var(--dark);
+  position: relative;
+}
+.inner {
+  display: flex;
+  align-items: center;
+  gap: 4vw;
+  width: var(--edge);
+  margin: auto;
+  padding: 24px 0;
+  border-top: 1px solid #1532504d;
+}
+.phases {
+  flex: none;
+  display: flex;
+  min-width: 0;
+  border: none;
+  margin: 0;
+  padding: 0;
+  gap: clamp(18px, 2.2vw, 48px);
+}
+.phases legend {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  clip-path: inset(50%);
+  overflow: hidden;
+}
+.phases label {
+  display: flex;
+  gap: 9px;
+  min-height: 44px;
+  align-items: center;
+  color: #314c67;
+  cursor: pointer;
+  font-size: clamp(15px, 1.16vw, 20px);
+  font-weight: 520;
+}
+.phases label:hover, .phases label:has(:checked) {color: var(--blue)}
+.phases input {
+  appearance: none;
+  flex: none;
+  width: 16px;
+  height: 16px;
+  background: transparent;
+  color: inherit;
+  border-radius: 50%;
+  border: 1.35px solid;
+  cursor: pointer;
+  margin: 0;
+}
+.phases input:checked {
+  background: var(--blue);
+  box-shadow: inset 0 0 0 3px var(--water);
+}
+.phases input:focus-visible {outline-offset: 5px}
+.description {flex: 1}
+.description p {
+  font-size: clamp(15px, 1.15vw, 21px);
+  line-height: 1.38;
+  color: #233e59;
+  max-width: 52ch;
+}
+.description p:not(:last-child) {display: none}
+.caption {
+  font: 12px/1.4 ui-monospace, monospace;
+  text-transform: uppercase;
+  letter-spacing: .05em;
+  color: #314c67;
+}
+.experiment:has(input:checked:not([value="collect"])) .magnet {
+  transform: translate(42%, -46.5%);
+}
+.experiment:has(input:checked:not([value="collect"])) .drift {
+  opacity: .28;
+}
+.experiment:has(input[value="contact"]:checked) :is(.particle,.drop) {
+  transform: translate(var(--start-x), var(--start-y));
+}
+.experiment:has(input[value="capture"]:checked) :is(.particle,.drop) {
+  transform: translate(var(--bound-x), var(--bound-y));
+}
+.experiment:has(input:checked:not([value="collect"])) .description p:last-child {
+  display: none;
+}
+.experiment:has(input[value="contact"]:checked) .description p:first-child,
+.experiment:has(input[value="capture"]:checked) .description p:nth-child(2) {
+  display: block;
+}
+@supports not selector(:has(*)) {
+  .phases {display: none}
+}
+@media (max-width: 1100px) {
+  .caption {font-size: 11px; max-width: 12ch}
+  .phases label {font-size: 14px; gap: 6px}
+  .inner {gap: 3vw}
+  .key {bottom: 6%}
+}
+@media (max-width: 900px) {
+  .inner {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 6px 12px;
+    padding: 12px 0 24px;
+  }
+  .description {grid-column: 1 / -1; grid-row: 2}
+  .description p {max-width: none}
+  .caption {max-width: none}
+}
+@media (max-width: 740px) {
+  .viewport {
+    position: relative;
+    height: auto;
+    aspect-ratio: 1.52;
+    border-top: 1px solid #15325029;
+  }
+  .drawing {width: 110%; left: 0}
+  .key {font-size: 12px; gap: 12px; bottom: 3%; right: 4%}
+  .key span {gap: 4px}
+  .caption {grid-row: 1; font-size: 10px}
+  .phases {grid-row: 2; justify-content: space-between; width: min(100%, 420px)}
+  .inner {grid-template-columns: 1fr; gap: 3px; padding: 18px 0 23px}
+  .description {grid-row: 3; min-height: 43px}
+}
+@media (max-width: 380px) {
+  .phases {gap: 8px}
+  .phases label {font-size: 13px; gap: 4px}
+  .phases input {width: 14px; height: 14px}
+  .key {font-size: 11px; gap: 6px}
+}
+@media (prefers-reduced-motion: reduce) {
+  .magnet, .drift, .particle, .drop {transition: none}
+}
+@media (forced-colors: active) {
+  .phases input {appearance: auto}
+}
+@media print {
+  .viewport, .phases {display: none}
+  .controls {background: none}
+}

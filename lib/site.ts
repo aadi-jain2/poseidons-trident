@@ -47,10 +47,10 @@ export function meta(
   const title = path === "/" ? name + " — " + label : label + " — " + name;
   const images = [
     {
-      url: siteUrl + "/cover.jpg",
+      url: siteUrl + "/collection.png",
       width: 1200,
       height: 630,
-      alt: "Poseidon’s Trident — magnetic materials for oil removal.",
+      alt: "Schematic of a magnet collecting blue carrier particles with orange oil droplets attached.",
     },
   ];
   return {

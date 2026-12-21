@@ -22,7 +22,7 @@ for (const path of routes) {
     );
     await expect(page.locator('meta[property="og:image"]')).toHaveAttribute(
       "content",
-      siteUrl + "/cover.jpg",
+      siteUrl + "/collection.png",
     );
     await expect(page.locator("main")).not.toContainText(
       /placeholder|example\.org|microplastic|\[TODO/i,
@@ -39,7 +39,7 @@ for (const path of routes) {
       );
     });
     for (const width of [
-      320, 375, 390, 425, 768, 820, 941, 1024, 1280, 1440, 1920,
+      320, 375, 390, 425, 740, 741, 768, 820, 900, 901, 941, 1024, 1280, 1440, 1920,
     ]) {
       await page.setViewportSize({ width, height: width === 820 ? 390 : 900 });
       expect(
@@ -106,8 +106,8 @@ test("legacy links, social image and missing route", async ({ request }) => {
     expect(res.status()).toBe(308);
     expect(res.headers().location).toBe(to);
   }
-  expect((await request.get("/cover.jpg")).headers()["content-type"]).toBe(
-    "image/jpeg",
+  expect((await request.get("/collection.png")).headers()["content-type"]).toBe(
+    "image/png",
   );
   expect((await request.get("/absent-route")).status()).toBe(404);
 });
@@ -121,7 +121,7 @@ test("navigate mobile menu and source search by keyboard", async ({ page }) => {
   await page.keyboard.press("Escape");
   await expect(toggle).toBeFocused();
   await expect(page.locator(".compact nav")).toBeHidden();
-  await expect(page.locator(".field img")).toBeVisible();
+  await expect(page.getByRole("radio", { name: "Collection" })).toBeChecked();
   await toggle.press("Enter");
   await page.locator(".compact nav").getByText("Sources").press("Enter");
   const field = page.getByRole("searchbox");
@@ -162,4 +162,37 @@ test("citations, proposed materials and print controls", async ({ page }) => {
   });
   await page.getByRole("button", { name: /Print/ }).click();
   await expect(page.locator("body")).toHaveAttribute("data-print", "requested");
+});
+
+
+test("follow oil and carrier without scripts or motion", async ({
+  browser,
+  baseURL,
+}) => {
+  const page = await browser.newPage({
+    baseURL,
+    javaScriptEnabled: false,
+    reducedMotion: "reduce",
+  });
+  for (const width of [320, 768, 1440]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto("/");
+    const magnet = page.locator('img[src="/mechanism/collector.png"]');
+    const collection = page.getByRole("radio", { name: "Collection" });
+    await expect(collection).toBeChecked();
+    await expect(magnet).toHaveCSS("transition-duration", "0s");
+    await expect(magnet).toHaveCSS("transform", "none");
+    await collection.press("ArrowLeft");
+    await expect(page.getByRole("radio", { name: "Binding" })).toBeChecked();
+    await expect(page.locator("#description-capture")).toBeVisible();
+    await expect(magnet).not.toHaveCSS("transform", "none");
+    await page.keyboard.press("ArrowLeft");
+    await expect(page.getByRole("radio", { name: "Contact" })).toBeChecked();
+    await expect(page.locator("#description-contact")).toBeVisible();
+    await expect(page.locator("#description-capture")).toBeHidden();
+    await collection.check();
+    await expect(page.locator("#description-collect")).toBeVisible();
+    await expect(magnet).toHaveCSS("transform", "none");
+  }
+  await page.close();
 });

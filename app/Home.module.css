@@ -1,0 +1,155 @@
+.opening {
+  --scene-height: clamp(405px, 44.7vw, 1150px);
+  position: relative;
+  isolation: isolate;
+  background: #dceff9;
+  color: #0a2446;
+}
+.lead {
+  display: flex;
+  align-items: center;
+  min-height: var(--scene-height);
+  padding: 3.4vw 0;
+}
+.copy {
+  position: relative;
+  z-index: 1;
+}
+.copy h1 {
+  font-size: min(7.12vw, 137px);
+  font-weight: 480;
+  letter-spacing: -.073em;
+  line-height: .98;
+  text-wrap: initial;
+}
+.copy p {
+  max-width: min(31vw, 21em);
+  font-size: clamp(19px, 1.58vw, 29px);
+  line-height: 1.39;
+  letter-spacing: -.028em;
+  margin: clamp(21px, 2vw, 38px) 0;
+  color: #203f5a;
+}
+.link {
+  display: inline-flex;
+  align-items: center;
+  gap: 22px;
+  font-weight: 550;
+  min-height: 46px;
+  font-size: clamp(16px, 1.22vw, 22px);
+  color: #093fc6;
+  text-decoration: none;
+  border-bottom: 1px solid;
+}
+.link:hover, .research a:hover, .readings a:hover {color:#0e41cb}
+.link:hover svg, .research a:hover svg {translate:4px 0}
+.study, .research {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 7%;
+  padding-block: clamp(65px, 8.3vw, 148px);
+}
+.study h2, .research h2 {
+  max-width: 15ch;
+  font-size: clamp(40px, 3.8vw, 72px);
+  line-height: 1.07;
+  letter-spacing: -.052em;
+  font-weight: 480;
+  text-wrap: balance;
+}
+.argument p, .research p {
+  max-width: 43ch;
+  font-size: clamp(18px, 1.37vw, 24px);
+  margin-top: 24px;
+}
+.readings article {
+  position: relative;
+  padding: 23px 0 26px clamp(68px, 6vw, 96px);
+  border-bottom: 1px solid var(--line);
+}
+.readings article:first-child {border-top: 1px solid var(--ink)}
+.readings h3 {font-size: clamp(24px, 2vw, 37px)}
+.readings h3 a, .research a, .delta figcaption a {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+  text-decoration: none;
+}
+.readings h3 a::after {content: ""; position: absolute; inset: 0}
+.readings h3 svg {width: .93em; height: .93em}
+.readings p {margin-top: 9px; max-width: 38ch}
+.readings .note {
+  font-size: 15px;
+  line-height: 1.45;
+  max-width: 62ch;
+  margin-top: 20px;
+}
+.sample {
+  position: absolute;
+  top: 14px;
+  left: -.5vw;
+  width: clamp(60px, 5vw, 84px);
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+}
+.sample img {width: 100%; height: auto}
+.readings article:first-child img {width: 55%}
+.delta picture, .delta img {display: block; width: 100%}
+.delta img {
+  height: clamp(350px, 39vw, 810px);
+  object-fit: cover;
+  object-position: 50% 66%;
+}
+.delta figcaption {
+  max-width: 1660px;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 2.4vw;
+  padding-block: 6px 22px;
+  border-bottom: 1px solid var(--line);
+}
+.delta figcaption span:first-child {color: var(--ink); font-weight: 570}
+.delta figcaption a {white-space: nowrap; gap: 4px}
+.research nav {align-self: center}
+.research a {
+  min-height: 80px;
+  font-weight: 470;
+  font-size: clamp(20px, 1.7vw, 32px);
+  line-height: 1.25;
+  letter-spacing: -.035em;
+  border-top: 1px solid var(--line);
+}
+.research a:last-child {border-bottom: 1px solid var(--line)}
+.research svg {color: var(--sea); width: 1.14em; height: 1.14em}
+@media (max-width: 940px) {
+  .study, .research {gap: 5%}
+  .readings article {padding-left: 52px}
+  .sample {width: 48px}
+  .readings p {font-size: 16px}
+  .copy p {max-width: 34vw; font-size: 18px}
+}
+@media (max-width: 740px) {
+  .lead {min-height: 0; padding-block: 32px 26px}
+  .copy h1 {font-size: clamp(44px, 13.3vw, 78px)}
+  .copy p {max-width: 24em; margin: 18px 0 8px}
+  .link {min-height: 44px}
+  .study, .research {grid-template-columns: 1fr; gap: 32px; padding-block: 52px}
+  .argument p,.research p {margin-top: 18px}
+  .study h2,.research h2 {font-size: clamp(33px, 8.6vw, 48px)}
+  .readings article {padding-block: 20px}
+  .delta figcaption {display: grid; gap: 5px}
+  .delta figcaption a {justify-self: start; min-height: 40px}
+  .delta img {height: auto}
+  .research a {min-height: 64px; font-size: 19px}
+}
+@media print {
+  .lead {min-height: auto}
+  .copy h1 {font-size: 32pt}
+  .copy p {max-width: none}
+  .study, .research {display: block}
+  .delta img {height: auto; max-height: 30vh}
+  .research nav,.link {display:none}
+}
