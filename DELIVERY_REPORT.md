@@ -18,6 +18,8 @@ The [archived captures](https://github.com/Danil0v3s/ui-catalogue/blob/main/tags
 
 Check the three radio controls with the arrow keys, with motion reduced, and with scripting disabled. Unbound oil should stay visible as the magnet approaches. Inspect the narrow layout, particularly label and droplet spacing. Use the commands in README.md to run the expanded checks.
 
+The [initial interactive QA run](https://github.com/aadi-jain2/poseidons-trident/actions/runs/50776530839) passed lint, type checking, a Next.js production build and 20 Chrome tests. Review of desktop, tablet and mobile screenshots prompted changes to headline spacing and copy. The review workflow checks pushes to this branch and keeps nine screenshots for five days per run. Refer to the latest run for the current commit.
+
 ## Checks completed on the previous revision (a1babb2)
 
 These checks predate the interactive homepage.

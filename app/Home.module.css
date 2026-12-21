@@ -18,8 +18,8 @@
 .copy h1 {
   font-size: min(7.12vw, 137px);
   font-weight: 480;
-  letter-spacing: -.073em;
-  line-height: .98;
+  letter-spacing: -.066em;
+  line-height: 1.055;
   text-wrap: initial;
 }
 .copy p {
@@ -50,7 +50,7 @@
   padding-block: clamp(65px, 8.3vw, 148px);
 }
 .study h2, .research h2 {
-  max-width: 15ch;
+  max-width: 16ch;
   font-size: clamp(40px, 3.8vw, 72px);
   line-height: 1.07;
   letter-spacing: -.052em;

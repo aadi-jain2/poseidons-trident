@@ -18,7 +18,7 @@ export default function Home() {
               Can a magnet<br />pick up oil?
             </h1>
             <p>
-              We’re testing a magnetic material made with lignin and chitosan
+              We’re testing a magnetic carrier made with lignin and chitosan
               to collect spilled oil from water.
             </p>
             <Link prefetch={false} className={styles.link} href="/science#materials">
@@ -31,11 +31,11 @@ export default function Home() {
 
       <section className={"wrap " + styles.study} aria-labelledby="measurements">
         <div className={styles.argument}>
-          <h2 id="measurements">What did the magnet bring back?</h2>
+          <h2 id="measurements">Oil removal is only half the test.</h2>
           <p>
-            A water sample can contain less oil even if pieces of the
-            carrier drift away with oil still attached. To judge the treatment,
-            we need to account for both the oil and the carrier.
+            Even if a water sample contains less oil, some of it could
+            still be drifting away on pieces of the carrier. That’s why we
+            also track how much of the carrier comes back on the magnet.
           </p>
         </div>
         <div className={styles.readings}>
@@ -75,7 +75,7 @@ export default function Home() {
 
       <section className={"wrap " + styles.research}>
         <div>
-          <h2>Could it work in moving water?</h2>
+          <h2>A beaker has no tide.</h2>
           <p>
             In a beaker, we can bring a magnet close to the carrier.
             In a tidal channel, the current could carry oil and treatment
@@ -89,10 +89,10 @@ export default function Home() {
         </div>
         <nav aria-label="Investigate the study">
           <Link prefetch={false} href="/methods#comparisons">
-            The four proposed comparisons <Arrow />
+            Four proposed comparisons <Arrow />
           </Link>
           <Link prefetch={false} href="/results#fate">
-            Where the oil could remain <Arrow />
+            Where the oil could go <Arrow />
           </Link>
           <Link prefetch={false} href="/science#scale">
             Limits to field use <Arrow />

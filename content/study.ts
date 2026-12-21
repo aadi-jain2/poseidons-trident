@@ -2,7 +2,7 @@ export const name = "Poseidon’s Trident";
 export const description =
   "An independent study of how a magnetic lignin–chitosan material could capture oil from water and be collected after treatment.";
 export const reviewNote =
-  "The team reports laboratory tests of both outcomes. The original readings and calculations are needed to verify the results.";
+  "Our early lab tests covered both measures. The original readings and calculations still need verification.";
 export const caveat =
   "A decrease in oil measured in water alone cannot establish biodegradation.";
 type Observation =

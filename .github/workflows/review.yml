@@ -45,6 +45,7 @@ jobs:
                 return img.decode();
               }));
             });
+            // Capture the initial view before visiting the other stages.
             for (const name of ["Collection", "Contact", "Binding"]) {
               await page.getByRole("radio", {name}).check();
               await page.screenshot({path: "review/" + width + "-" + name + ".png", fullPage: true});
@@ -57,23 +58,4 @@ jobs:
           name: homepage-screens
           path: review/
           retention-days: 5
-      - name: Compact review thumbnails for this design pass
-        run: |
-          node --input-type=module <<'JS'
-          import sharp from "sharp";
-          for (const [width, state, size] of [
-            [1440, "Collection", 960],
-            [390, "Collection", 360],
-            [768, "Binding", 590],
-            [1440, "Contact", 780],
-          ]) {
-            const file = "review/" + width + "-" + state + ".png";
-            const screen = sharp(file);
-            if (state !== "Collection") screen.extract({left:0, top:0, width, height:width === 768 ? 640 : 850});
-            const jpeg = await screen.resize({width:size}).jpeg({quality:72}).toBuffer();
-            console.log("::group::" + width + " " + state + " thumbnail");
-            for (const chunk of jpeg.toString("base64").match(/.{1,7000}/g)) console.log("FRAME-" + width + "-" + state + " " + chunk);
-            console.log("::endgroup::");
-          }
-          JS
       - run: npm test -- --reporter=list
