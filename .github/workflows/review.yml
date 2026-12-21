@@ -1,0 +1,57 @@
+name: Research site review
+on:
+  push:
+    branches: [redesign/follow-the-sample]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    env:
+      NEXT_TELEMETRY_DISABLED: "1"
+      SITE_PREVIEW: "1"
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm run build
+      - run: npx playwright install --with-deps chromium
+      - run: npm test -- --reporter=list
+      - name: Capture homepage for visual review
+        run: |
+          npm run start -- --hostname 127.0.0.1 --port 3435 &
+          curl --retry 8 --retry-connrefused --retry-delay 1 -fsS http://127.0.0.1:3435/ -o /dev/null
+          node --input-type=module <<'JS'
+          import { chromium } from "@playwright/test";
+          const browser = await chromium.launch();
+          const page = await browser.newPage({ reducedMotion: "reduce" });
+          for (const width of [390, 768, 1440]) {
+            await page.setViewportSize({width, height: 900});
+            await page.goto("http://127.0.0.1:3435/");
+            await page.evaluate(async () => {
+              await document.fonts.ready;
+              await Promise.all([...document.images].map(img => {
+                img.loading = "eager";
+                return img.decode();
+              }));
+            });
+            for (const name of ["Collection", "Contact", "Binding"]) {
+              await page.getByRole("radio", {name}).check();
+              await page.screenshot({path: "review/" + width + "-" + name + ".png", fullPage: true});
+            }
+          }
+          await browser.close();
+          JS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: homepage-screens
+          path: review/
+          retention-days: 5
