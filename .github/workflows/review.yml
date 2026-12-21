@@ -6,10 +6,11 @@ permissions:
   contents: read
 jobs:
   verify:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 12
     env:
       NEXT_TELEMETRY_DISABLED: "1"
+      CHROMIUM_PATH: "/usr/bin/google-chrome"
       SITE_PREVIEW: "1"
     steps:
       - uses: actions/checkout@v6
@@ -23,15 +24,16 @@ jobs:
       - run: npm run lint
       - run: npm run typecheck
       - run: npm run build
-      - run: npx playwright install --with-deps chromium
-      - run: npm test -- --reporter=list
+      - run: google-chrome --version
       - name: Capture homepage for visual review
         run: |
-          npm run start -- --hostname 127.0.0.1 --port 3435 &
+          node node_modules/next/dist/bin/next start --hostname 127.0.0.1 --port 3435 &
+          server=$!
+          trap 'kill "$server"' EXIT
           curl --retry 8 --retry-connrefused --retry-delay 1 -fsS http://127.0.0.1:3435/ -o /dev/null
           node --input-type=module <<'JS'
           import { chromium } from "@playwright/test";
-          const browser = await chromium.launch();
+          const browser = await chromium.launch({executablePath: process.env.CHROMIUM_PATH});
           const page = await browser.newPage({ reducedMotion: "reduce" });
           for (const width of [390, 768, 1440]) {
             await page.setViewportSize({width, height: 900});
@@ -55,3 +57,23 @@ jobs:
           name: homepage-screens
           path: review/
           retention-days: 5
+      - name: Compact review thumbnails for this design pass
+        run: |
+          node --input-type=module <<'JS'
+          import sharp from "sharp";
+          for (const [width, state, size] of [
+            [1440, "Collection", 960],
+            [390, "Collection", 360],
+            [768, "Binding", 590],
+            [1440, "Contact", 780],
+          ]) {
+            const file = "review/" + width + "-" + state + ".png";
+            const screen = sharp(file);
+            if (state !== "Collection") screen.extract({left:0, top:0, width, height:width === 768 ? 640 : 850});
+            const jpeg = await screen.resize({width:size}).jpeg({quality:72}).toBuffer();
+            console.log("::group::" + width + " " + state + " thumbnail");
+            for (const chunk of jpeg.toString("base64").match(/.{1,7000}/g)) console.log("FRAME-" + width + "-" + state + " " + chunk);
+            console.log("::endgroup::");
+          }
+          JS
+      - run: npm test -- --reporter=list
