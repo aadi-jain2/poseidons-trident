@@ -1,7 +1,7 @@
 name: Research site review
 on:
   push:
-    branches: [redesign/follow-the-sample]
+    branches: [redesign/follow-the-sample, release/trident-site]
 permissions:
   contents: read
 jobs:

@@ -1,0 +1,8 @@
+.sheet { margin-top: 2rem; min-width: 0; }
+.inputs { display: grid; gap: 1rem 1.5rem; grid-template-columns: repeat(auto-fit,minmax(min(100%,14rem),1fr)); }
+.inputs label { display: flex; flex-direction: column; justify-content: space-between; gap: .5rem; font-size: 1rem; }
+.inputs input { width: 100%; min-width: 0; color: var(--ink); border: 1px solid var(--soft); background: white; border-radius: 0; padding: .65rem; font: inherit; font-variant-numeric: tabular-nums; }
+.output { margin-top: 2rem; background: var(--tint); padding: clamp(1rem,3vw,2rem); overflow-wrap: anywhere; }
+.output strong { display: block; font-weight: 500; font-size: clamp(2rem,4vw,4rem); margin: .25em 0; letter-spacing: -.04em; }
+.sheet button { margin-top: 1rem; min-height: 44px; color: var(--sea); text-decoration: underline; text-underline-offset: .24em; }
+@media print { .sheet button { display: none; } }

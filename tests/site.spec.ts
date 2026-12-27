@@ -1,3 +1,4 @@
+import { estimate } from "../lib/cost";
 import { test, expect } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 import { routes, siteUrl } from "../lib/site";
@@ -89,6 +90,12 @@ test("internal links work without JavaScript", async ({ browser, baseURL }) => {
   for (const href of links) {
     const { origin, pathname, hash } = new URL(href);
     if (origin !== baseURL) continue;
+    if (pathname === "/literature.csv" || pathname.startsWith("/images/")) {
+      const asset = await page.request.head(pathname);
+      expect(asset.status(), href).toBe(200);
+      expect(asset.headers()["content-type"], href).toMatch(/^(text\/csv|image\/png)/);
+      continue;
+    }
     expect(ids.has(pathname), href).toBeTruthy();
     if (hash) expect(ids.get(pathname), href).toContain(hash.slice(1));
   }
@@ -96,10 +103,6 @@ test("internal links work without JavaScript", async ({ browser, baseURL }) => {
 });
 test("legacy links, social image and missing route", async ({ request }) => {
   for (const [path, to] of Object.entries({
-    research: "/science",
-    design: "/science#materials",
-    downloads: "/references#project-documents",
-    process: "/about#decisions",
     judge: "/brief",
   })) {
     const res = await request.get("/" + path, { maxRedirects: 0 });
@@ -195,4 +198,40 @@ test("follow oil and carrier without scripts or motion", async ({
     await expect(magnet).toHaveCSS("transform", "none");
   }
   await page.close();
+});
+
+
+test("archive includes all illustrations and original paper identifiers", async ({page}) => {
+  await page.goto("/downloads");
+  await expect(page.locator('#plates a[href$=".png"]')).toHaveCount(10);
+  const res = await page.request.get("/literature.csv");
+  expect(res.status()).toBe(200);
+  const rows = (await res.text()).trim().split(/\r?\n/).slice(1);
+  expect(rows).toHaveLength(references.length);
+  for (const [i, ref] of references.entries()) {
+    expect(rows[i]).toContain('"' + ref.doi + '"');
+    expect(rows[i]).toContain('"' + ref.url + '"');
+  }
+});
+
+test("costs account for partial, full and zero reuse", () => {
+  expect(estimate([3, 10, 2, 80, 50, 4, 2, 12])?.fresh).toBe(22);
+  expect(estimate([3, 10, 2, 100, 100, 4, 2, 12])?.fresh).toBe(10);
+  expect(estimate([3, 10, 2, 100, 0, 4, 2, 12])?.unit).toBe(12);
+  expect(estimate([1, 10, 2, 100, 100, 4, 2, 12])?.ceiling).toBe(4);
+  expect(estimate([1, 10, 2, 100, 100, 4, 0, 12])).toBeNull();
+  expect(estimate([2, 10, 2, 101, 100, 4, 2, 12])).toBeNull();
+});
+
+test("worksheet starts empty, recalculates and clears", async ({page}) => {
+  await page.goto("/economics");
+  const inputs = page.getByRole("spinbutton");
+  const output = page.locator("[aria-live=polite]");
+  for (const [i, value] of [3,10,2,100,0,4,2,12].entries())
+    await inputs.nth(i).fill(String(value));
+  await expect(output).toContainText("$12.00");
+  await inputs.nth(4).fill("100");
+  await expect(output).toContainText("$5.3333");
+  await page.getByRole("button", {name: "Clear assumptions"}).click();
+  await expect(output).toContainText("Enter all eight");
 });

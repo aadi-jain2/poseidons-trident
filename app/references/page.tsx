@@ -30,6 +30,9 @@ export default function Sources() {
             These summaries describe the team’s work. The original run sheets
             and calculations have yet to be released.
           </p>
+          <Link prefetch={false} href="/downloads">
+            Downloads and original illustrations <Arrow />
+          </Link>
           <Link prefetch={false} href="/brief">
             Printable research brief <Arrow />
           </Link>

@@ -66,6 +66,7 @@ export default function Project() {
           )}
         </div>
       </section>
+      <Next href="/process">Read the design history</Next>
       <Next href="/science">Inside the science</Next>
     </>
   );

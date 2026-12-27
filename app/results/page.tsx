@@ -143,6 +143,18 @@ export default function Evidence() {
           </Action>
         </div>
       </section>
+      <section className="wrap story" id="interpretation">
+        <h2>Six questions for the data</h2>
+        <div>
+          <p><strong>Did the carrier capture oil?</strong> A decrease relative to untreated water would suggest an effect. Oil found on the carrier would help distinguish adsorption from settling or losses to the vessel.</p>
+          <p><strong>Did cells remain viable?</strong> Physical retention alone cannot show that cells remained alive or active.</p>
+          <p><strong>Did the combination help?</strong> The combined system would need to outperform the better single component by more than the variation between independent runs.</p>
+          <p><strong>Did the oil change chemically?</strong> A weaker optical signal could reflect scattering, emulsification or redistribution. Chemical evidence of transformation would be needed to support biodegradation.</p>
+          <p><strong>Could the carrier be retrieved in time?</strong> The amount collected needs a time window and a record of the separation conditions. Magnetic attraction alone gives neither.</p>
+          <p><strong>Could the carrier work again?</strong> Reuse depends on retained capacity and material integrity over repeated cycles. A carrier can come back intact and still have its binding sites occupied.</p>
+          <Action href="/economics">How reuse affects cost</Action>
+        </div>
+      </section>
       <Next href="/methods">Examine the methods</Next>
     </>
   );

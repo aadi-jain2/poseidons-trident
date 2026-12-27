@@ -58,6 +58,32 @@ export default function Home() {
         </div>
       </section>
 
+      <section id="problem" className="wrap story">
+        <div className="eyebrow">The spill response problem</div>
+        <div>
+          <h2>When a slick breaks into patches.</h2>
+          <p>
+            A continuous slick gives a response crew an edge to contain with a boom
+            and a surface to skim. Wind and moving water can split the slick into
+            thin patches or carry droplets below the surface. Oil that reaches
+            shore can coat feathers and persist in sheltered habitats.
+          </p>
+          <p>
+            Sorbents give scattered oil a surface to cling to. Once a sorbent
+            drifts away, the crew has a second recovery problem. Where is the
+            material now, and how much oil is traveling with it?
+          </p>
+          <p>
+            Our working idea is to build a magnetic response into the sorbent
+            itself. The first test of that idea belongs in contained water,
+            where losses can be measured.
+          </p>
+          <Link prefetch={false} className="action textLink" href="/references#context">
+            NOAA and ITOPF guidance <Arrow />
+          </Link>
+        </div>
+      </section>
+
       <figure className={styles.delta}>
         <picture>
           <source media="(max-width: 740px)" srcSet="/delta-small.webp" />
@@ -88,6 +114,7 @@ export default function Home() {
           </p>
         </div>
         <nav aria-label="Investigate the study">
+          <Link prefetch={false} href="/research">Research question <Arrow /></Link>
           <Link prefetch={false} href="/methods#comparisons">
             Four proposed comparisons <Arrow />
           </Link>
@@ -98,6 +125,17 @@ export default function Home() {
             Limits to field use <Arrow />
           </Link>
         </nav>
+      </section>
+      <section className="wrap story" id="economics">
+        <div className="eyebrow">Economics</div>
+        <div>
+          <h2>Can the same material do a second shift?</h2>
+          <p>Every kilogram that comes back ready for another batch saves a kilogram of new carrier. If cleaning, collection and disposal cost more than that replacement, reuse can still raise the total bill.</p>
+          <p>The break-even worksheet lets you vary those costs independently. Recovery and reuse have separate inputs because a collected particle may still be saturated with oil.</p>
+          <Link prefetch={false} className="action textLink" href="/economics#worksheet">
+            Compare treatment costs <Arrow />
+          </Link>
+        </div>
       </section>
     </>
   );

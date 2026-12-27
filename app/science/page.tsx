@@ -123,6 +123,7 @@ export default function Science() {
           </div>
         </div>
       </section>
+      <Next href="/design">Examine the material trade-offs</Next>
       <Next href="/results">Follow the evidence</Next>
     </>
   );

@@ -11,6 +11,11 @@ export const routes = [
   ...links.map(([path]) => path),
   "/references",
   "/brief",
+  "/downloads",
+  "/research",
+  "/design",
+  "/process",
+  "/economics",
 ];
 export const siteUrl = (
   process.env.NEXT_PUBLIC_SITE_URL || "https://poseidons-trident.vercel.app"

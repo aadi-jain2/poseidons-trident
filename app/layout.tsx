@@ -66,6 +66,9 @@ export default function Layout({ children }: { children: React.ReactNode }) {
                 <Link prefetch={false} href="/brief">
                   Research brief <Arrow direction="diagonal" />
                 </Link>
+                <Link prefetch={false} href="/downloads">Downloads</Link>
+                <Link prefetch={false} href="/research">Research question</Link>
+                <Link prefetch={false} href="/economics">Economics</Link>
                 {contact && (
                   <a href={contact}>
                     Contact <Arrow direction="diagonal" />
