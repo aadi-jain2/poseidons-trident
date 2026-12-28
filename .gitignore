@@ -49,3 +49,5 @@ Poseidons-Trident-Website-Handoff.zip
 
 /test-results/
 /playwright-report/
+
+!/public/research-brief.pdf

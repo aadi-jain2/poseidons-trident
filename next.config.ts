@@ -8,6 +8,10 @@ const config: NextConfig = {
   async redirects() {
     return Object.entries({
       "/judge": "/brief",
+      "/study.html": "/methods",
+      "/sources.html": "/references",
+      "/study": "/methods",
+      "/sources": "/references",
     }).map(([source, destination]) => ({
       source,
       destination,

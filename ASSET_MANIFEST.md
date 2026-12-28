@@ -2,7 +2,12 @@
 
 | Files | Provenance and use |
 | --- | --- |
-| public/mechanism/*.png | Original digital stipple drawings of a collector, suspended specks, three carrier shapes and an oil droplet. The blue carrier and orange oil are illustrative. The carrier textures, droplet counts, distances, timing and paths in components/Mechanism.tsx are schematic. They convey no observations or performance values. |
+| public/assets/ocean*.webp, carrier*.webp and natural.webp | Concept illustrations from the saved site. Not photographs of the project or microscopy. |
+| public/assets/skimming-noaa.jpg | NOAA historical spill response image, credited on the homepage and sources page. |
+| public/assets/body.woff2, display.ttf | Local DM Sans and Newsreader with SIL licenses in the same directory. |
+| public/images/ | Original ten illustrations, linked from Downloads as design concepts. |
+| public/research-brief.pdf and public/literature.csv | Public overview from the saved site and fourteen external citations. No raw project data. |
+| public/mechanism/*.png | Original digital stipple drawings of a collector, suspended specks, three carrier shapes and an oil droplet. The blue carrier and orange oil are illustrative. The carrier textures, droplet counts, distances, timing and paths in the earlier interactive diagram are schematic. They convey no observations or performance values. |
 | public/delta*.webp | False-color satellite image of oil around the Mississippi River Delta on May 24, 2010. See credit below. |
 | public/collection.png | 1200 × 630 social image composed from the same drawings in the collection position. |
 | public/field*.webp and public/cover.jpg | Previous decorative artwork retained for old links. |

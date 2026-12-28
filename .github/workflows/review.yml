@@ -1,7 +1,7 @@
 name: Research site review
 on:
   push:
-    branches: [redesign/follow-the-sample, release/trident-site]
+    branches: [main, redesign/follow-the-sample, release/trident-site]
 permissions:
   contents: read
 jobs:
@@ -46,8 +46,8 @@ jobs:
               }));
             });
             // Capture the initial view before visiting the other stages.
-            for (const name of ["Collection", "Contact", "Binding"]) {
-              await page.getByRole("radio", {name}).check();
+            for (const name of ["Surface", "Carrier"]) {
+              if (name === "Carrier") await page.locator(".lens").click();
               await page.screenshot({path: "review/" + width + "-" + name + ".png", fullPage: true});
             }
           }

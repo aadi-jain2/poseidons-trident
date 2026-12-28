@@ -18,8 +18,8 @@ export function Nav({ links }: { links: string[][] }) {
     </Link>
   ));
   const brief = (
-    <Link prefetch={false} className="briefLink" href="/brief">
-      Research brief <Arrow direction="diagonal" />
+    <Link prefetch={false} className="briefLink" href="/downloads">
+      Downloads <Arrow direction="diagonal" />
     </Link>
   );
   function close() {

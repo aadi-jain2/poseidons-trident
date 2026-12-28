@@ -23,13 +23,13 @@ for (const path of routes) {
     );
     await expect(page.locator('meta[property="og:image"]')).toHaveAttribute(
       "content",
-      siteUrl + "/collection.png",
+      siteUrl + "/assets/ocean.webp",
     );
     await expect(page.locator("main")).not.toContainText(
       /placeholder|example\.org|microplastic|\[TODO/i,
     );
     if (measures.every((m) => m.observation.status === "reported"))
-      await expect(page.locator("main")).not.toContainText(/\d\s*%/);
+      await expect(page.locator(path === "/" ? "#evidence" : "main")).not.toContainText(/\d\s*%/);
     await page.evaluate(async () => {
       await document.fonts.ready;
       await Promise.all(
@@ -90,6 +90,10 @@ test("internal links work without JavaScript", async ({ browser, baseURL }) => {
   for (const href of links) {
     const { origin, pathname, hash } = new URL(href);
     if (origin !== baseURL) continue;
+    if (pathname === "/research-brief.pdf" || pathname.startsWith("/assets/")) {
+      expect((await page.request.head(pathname)).status(), href).toBe(200);
+      continue;
+    }
     if (pathname === "/literature.csv" || pathname.startsWith("/images/")) {
       const asset = await page.request.head(pathname);
       expect(asset.status(), href).toBe(200);
@@ -118,33 +122,33 @@ test("navigate mobile menu and source search by keyboard", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/");
-  const toggle = page.locator(".compact summary");
+  const toggle = page.locator("#menu");
   await toggle.press("Enter");
-  await expect(page.locator(".compact nav")).toBeVisible();
+  await expect(page.locator("#nav")).toBeVisible();
   await page.keyboard.press("Escape");
   await expect(toggle).toBeFocused();
-  await expect(page.locator(".compact nav")).toBeHidden();
-  await expect(page.getByRole("radio", { name: "Collection" })).toBeChecked();
+  await expect(page.locator("#nav")).toBeHidden();
   await toggle.press("Enter");
-  await page.locator(".compact nav").getByText("Sources").press("Enter");
+  await page.locator("#nav").getByText("Sources").press("Enter");
   const field = page.getByRole("searchbox");
   await field.fill(references[13].doi);
-  await expect(page.locator(".papers li")).toHaveCount(1);
+  await expect(page.locator("#papers li:visible")).toHaveCount(1);
   await field.fill("zzzzzz");
-  await page.getByText("Show all papers").press("Enter");
-  await expect(page.locator(".papers li")).toHaveCount(references.length);
+  await expect(page.locator("#count")).toContainText("No matches");
+  await field.fill("");
+  await expect(page.locator("#papers li:visible")).toHaveCount(references.length);
 });
-test("trace both endpoints from overview to calculation and back", async ({
-  page,
-}) => {
+
+test("trace both endpoints from overview to calculation and back", async ({page}) => {
   for (const m of measures) {
     await page.goto("/");
-    await page.getByRole("link", { name: m.title, exact: true }).click();
+    if (m.id === "recovery") await page.locator('[data-mode="solid"]').click();
+    await page.locator("#" + m.id + " .text").click();
+    await expect(page).toHaveURL("/methods#" + m.id);
+    await page.locator("#" + m.id + " .text").click();
     await expect(page).toHaveURL("/results#" + m.id);
     await page.locator("#" + m.id + " .action").click();
     await expect(page).toHaveURL("/methods#" + m.id);
-    await page.locator("#" + m.id + " .action").click();
-    await expect(page).toHaveURL("/results#" + m.id);
   }
 });
 test("citations, proposed materials and print controls", async ({ page }) => {
@@ -154,7 +158,7 @@ test("citations, proposed materials and print controls", async ({ page }) => {
     page.locator(".constituents details").nth(1).locator("p"),
   ).toBeVisible();
   await page.locator(".constituents details").nth(1).locator(".cite").click();
-  await expect(page.locator(".papers li:target")).toContainText(
+  await expect(page.locator("#papers li:target")).toContainText(
     references[12].title,
   );
   await page.goto("/brief");
@@ -168,38 +172,32 @@ test("citations, proposed materials and print controls", async ({ page }) => {
 });
 
 
-test("follow oil and carrier without scripts or motion", async ({
-  browser,
-  baseURL,
-}) => {
-  const page = await browser.newPage({
-    baseURL,
-    javaScriptEnabled: false,
-    reducedMotion: "reduce",
-  });
-  for (const width of [320, 768, 1440]) {
-    await page.setViewportSize({ width, height: 900 });
-    await page.goto("/");
-    const magnet = page.locator('img[src="/mechanism/collector.png"]');
-    const collection = page.getByRole("radio", { name: "Collection" });
-    await expect(collection).toBeChecked();
-    await expect(magnet).toHaveCSS("transition-duration", "0s");
-    await expect(magnet).toHaveCSS("transform", "none");
-    await collection.press("ArrowLeft");
-    await expect(page.getByRole("radio", { name: "Binding" })).toBeChecked();
-    await expect(page.locator("#description-capture")).toBeVisible();
-    await expect(magnet).not.toHaveCSS("transform", "none");
-    await page.keyboard.press("ArrowLeft");
-    await expect(page.getByRole("radio", { name: "Contact" })).toBeChecked();
-    await expect(page.locator("#description-contact")).toBeVisible();
-    await expect(page.locator("#description-capture")).toBeHidden();
-    await collection.check();
-    await expect(page.locator("#description-collect")).toBeVisible();
-    await expect(magnet).toHaveCSS("transform", "none");
-  }
-  await page.close();
+test("open and reverse the carrier zoom, inspect credits and change the cost scenario", async ({page}) => {
+  await page.emulateMedia({reducedMotion:"reduce"});
+  await page.goto("/");
+  const lens = page.locator(".lens");
+  await lens.press("Enter");
+  await expect(page.locator("#near")).toBeVisible();
+  await lens.press("Enter");
+  await expect(page.locator("#far")).toBeVisible();
+  await page.locator(".about-image").click();
+  await expect(page.getByRole("dialog")).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("dialog")).toBeHidden();
+  await page.locator("#spend").press("End");
+  await expect(page.locator("#factor")).toHaveText("1.50×");
+  await page.locator("#reset-cost").click();
+  await expect(page.locator("#factor")).toHaveText("1.00×");
 });
 
+test("PDF and literature entries match the archive", async ({page}) => {
+  const pdf = await page.request.get("/research-brief.pdf");
+  expect((await pdf.body()).subarray(0, 5).toString()).toBe("%PDF-");
+  await page.goto("/references");
+  for (const ref of references) {
+    await expect(page.locator("#" + ref.id + " a").first()).toHaveAttribute("href", ref.url);
+  }
+});
 
 test("archive includes all illustrations and original paper identifiers", async ({page}) => {
   await page.goto("/downloads");

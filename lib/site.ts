@@ -52,10 +52,10 @@ export function meta(
   const title = path === "/" ? name + " — " + label : label + " — " + name;
   const images = [
     {
-      url: siteUrl + "/collection.png",
-      width: 1200,
-      height: 630,
-      alt: "Schematic of a magnet collecting blue carrier particles with orange oil droplets attached.",
+      url: siteUrl + "/assets/ocean.webp",
+      width: 1672,
+      height: 941,
+      alt: "Concept illustration of an amber slick on dark seawater.",
     },
   ];
   return {

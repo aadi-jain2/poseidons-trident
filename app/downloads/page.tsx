@@ -32,7 +32,9 @@ export default function Downloads() {
         <div className="indexLinks">
           <p>The brief covers the research question, the two measurements and the limits of the evidence.
             The bibliography lists work by other researchers.</p>
-          <a href="/brief">Read or print the research brief <Arrow /></a>
+          <a href="/research-brief.pdf" download>Research brief · PDF <Arrow direction="down" /></a>
+          <a href="/research-brief.pdf">Open the PDF in your browser <Arrow /></a>
+          <a href="/brief">Read the accessible HTML brief <Arrow /></a>
           <a href="/literature.csv" download>Bibliography · {references.length} papers · CSV <Arrow direction="down" /></a>
           <a href="/references#papers">Search the papers <Arrow /></a>
         </div>

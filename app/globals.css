@@ -1088,3 +1088,32 @@ thead th {
     display: none;
   }
 }
+
+/* Research archive */
+@font-face {
+  font-family: Edition;
+  src: url('/assets/display.ttf') format('truetype');
+  font-display: swap;
+}
+:root {
+  --ink: #082d35;
+  --soft: #34555a;
+  --sea: #005c65;
+  --tint: #e6f0ee;
+  --line: #aec1bf;
+  --gutter: 5.4vw;
+}
+h1, h2, .next a {
+  font-family: Edition, 'Times New Roman', serif;
+  font-weight: 400;
+  letter-spacing: -.047em;
+}
+header, footer { background: #03232d; color: white; }
+.mast { border-bottom: none; justify-content: space-between; gap: 2vw; }
+.mast .logo svg, .mast .briefLink { color: white; }
+.mast > .briefLink { border-radius: 100px; border-color: #ffffffa6; }
+.mast > .briefLink:hover { background: white; color: #03232d; }
+.compact nav { color: var(--ink); background: white; }
+.compact .briefLink { color: var(--sea); }
+.compact[open] nav { max-height: calc(100dvh - 84px); overflow: auto; }
+@media print { header,footer {display:none} }
