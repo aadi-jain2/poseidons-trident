@@ -1110,7 +1110,9 @@ h1, h2, .next a {
 }
 header, footer { background: #03232d; color: white; }
 .mast { border-bottom: none; justify-content: space-between; gap: 2vw; }
-.mast .logo svg, .mast .briefLink { color: white; }
+.mast .logo svg, .mast .briefLink, .wide a[aria-current] { color: white; }
+.mast .logo svg { width: 1.35em; }
+.mast .logo { font-size: clamp(20px,1.65vw,32px); font-weight:570; letter-spacing:-.05em; }
 .mast > .briefLink { border-radius: 100px; border-color: #ffffffa6; }
 .mast > .briefLink:hover { background: white; color: #03232d; }
 .compact nav { color: var(--ink); background: white; }

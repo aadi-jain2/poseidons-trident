@@ -25,13 +25,13 @@ export function Arrow({
 export function Mark() {
   return (
     <svg
-      width="38"
-      height="40"
-      viewBox="0 0 38 40"
+      width="34"
+      height="39"
+      viewBox="0 0 40 46"
       fill="currentColor"
       aria-hidden="true"
     >
-      <path d="M1 3l7 5v6q0 7 7.5 9V5L19 0l3.5 5v18Q30 21 30 14V8l7-5v11c0 9-5 14-14.5 16v7L19 40l-3.5-3v-7Q1 27 1 14Z" />
+      <path d="M17.8 31.5C8 30 3 24 3 14V9L0 10 5 2l5 8-3-1v5c0 7 3 11.8 10.8 13V8l-3 .8L20 0l5.2 8.8-3-.8v19C30 25.8 33 21 33 14V9l-3 1 5-8 5 8-3-1v5c0 10-5 16-14.8 17.5V42L20 46l-2.2-4Z"/>
     </svg>
   );
 }

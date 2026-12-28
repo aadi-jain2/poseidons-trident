@@ -12,6 +12,6 @@ The app uses Next.js with its default Vercel integration. Use Node 24, npm ci an
 
 Keep main and its production domain in place until the owner approves the reviewed commit for merge and deployment. Record the active approved deployment ID before promotion. Check host settings for stale example variables, then verify canonical URLs, social image, robots, sitemap, legacy redirects, evidence anchors, 404 behavior and print output. Check the contact destination if configured.
 
-The old research, design, process, downloads and judge paths use permanent redirects in next.config.ts. Preserve the target section IDs.
+Research, design, process and downloads are direct routes. Keep /judge pointing to /brief and the saved site’s study and sources aliases pointing to /methods and /references. Preserve the original reference anchors and numbered citations.
 
 If an authorized release fails, restore the previous approved deployment in Vercel and verify the production domain. Reconcile source changes on a separate reviewed branch. No storage migration is required.
